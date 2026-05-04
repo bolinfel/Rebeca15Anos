@@ -99,7 +99,7 @@ body {
 /* Imagem TÍTULO.png */
 .titulo-principal {
     /* No celular: min 280px | No PC: max 1000px */
-    width: clamp(380px, 85vw, 1200px); 
+    width: clamp(280px, 95vw, 1200px); 
     height: auto;
     display: block;
     margin: 0 auto;
@@ -116,7 +116,7 @@ body {
 .img-rebeca {
     /* No mobile ocupa quase tudo | No PC trava em 600px */
     width: 90vw;
-    max-width: 800px;
+    max-width: 900px;
     height: auto;
     transition: transform 0.3s ease;
 }
@@ -128,7 +128,7 @@ body {
 /* Imagem DATA.png */
 .img-data {
     /* No mobile: min 280px | No PC: max 800px */
-    width: clamp(280px, 75vw, 800px);
+    width: clamp(380px, 75vw, 800px);
     height: auto;
     display: block;
     margin: 0 auto;
@@ -160,7 +160,9 @@ body {
 .text-title2 {
     font-family: 'LoveLance', serif;
     color: var(--primary-color);
-    font-size: clamp(1.8rem, 5vw, 2.8rem);
+    font-size: clamp(1.8rem, 10vw, 3rem);
+    line-height: 0.5;
+    font-weight: 400;
     text-transform: none;
 }
 
