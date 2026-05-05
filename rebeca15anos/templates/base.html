@@ -11,16 +11,21 @@
 <body>
     <nav class="navbar navbar-expand-lg navbar-light bg-light shadow-sm sticky-top">
         <div class="container">
+            <!-- Título "Convite" adicionado como Navbar Brand -->
+            <a class="navbar-brand text-primary fw-bold" href="{% url 'home' %}" style="font-family: 'LoveLance', serif; font-size: 1.5rem;">
+                Convite
+            </a>
+
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
                 <span class="navbar-toggler-icon"></span>
             </button>
             <div class="collapse navbar-collapse" id="navbarNav">
                 <ul class="navbar-nav ms-auto">
-                    <li class="nav-item"><a class="nav-link" href="#sobre">Sobre</a></li>
-                    <li class="nav-item"><a class="nav-link text-primary fw-bold" href="#rsvp">RSVP</a></li>
+                    <!-- Mantive o link Home aqui, mas mudei o nome para 'Início' para não repetir o título -->
+                    <li class="nav-item"><a class="nav-link" href="{% url 'home' %}">Início</a></li>
                     <li class="nav-item"><a class="nav-link" href="{% url 'lista_presentes' %}">Lista de Presentes</a></li>
                     {% if user.is_authenticated %}
-                    <li class="nav-item"><a class="nav-link badge text-primary bg-dark ms-2" href="{% url 'dashboard' %}">Painel Admin</a></li>
+                    <li class="nav-item"><a class="nav-link badge text-white bg-dark ms-lg-3 mt-2 mt-lg-0" href="{% url 'dashboard' %}">Painel Admin</a></li>
                     {% endif %}
                 </ul>
             </div>

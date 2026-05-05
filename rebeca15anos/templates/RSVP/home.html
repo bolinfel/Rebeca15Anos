@@ -30,21 +30,19 @@
             <img src="{% static 'img/Rebeca.png' %}" alt="Rebeca" class="img-rebeca">
         </div>
 
-        <div class="py-5">
+        <div class="py-3">
             <p class="texto-apresentacao mb-4 mx-auto" style="max-width: 600px;">
-                Um novo capítulo da minha história está prestes a florescer…<br><br>
-                Te convido pra celebrar comigo os meus 15 anos, em uma noite mágica.<br><br>
+                Um novo capítulo da minha história está prestes a florescer…<br>
+                Te convido pra celebrar comigo os meus 15 anos, em uma noite mágica.<br>
                 Vem realizar esse sonho comigo?
             </p> 
         </div>
 
-        <div class="text-center py-4">
-            <div class="hero-title-container w-100">
-                <img src="{% static 'img/DATA.png' %}" class="img-data d-block mx-auto">
-            </div>
+        <div class="img-data-container mb-5">
+            <img src="{% static 'img/DATA.png' %}" class="img-data">
         </div>
 
-        <div class="text-center py-5">
+        <div class="text-center py-8">
             <div class="hero-title-container w-100">
                 <p class="text-title2 mb-4 mx-auto">
                     RECEPÇÃO
@@ -52,49 +50,68 @@
                 <div class="drink-container">
                     <img src="{% static 'img/DRINK.png' %}" alt="Drink" class="img-drink d-block mx-auto">
                 </div>
-                <p class="text-title2 mb-5 py-4 mx-auto">
+                <p class="text-title2 mb-5 mx-auto">
                     19:00h
                 </p>
-                <p class="texto-apresentacao mb-4 mx-auto">
+                <p class="texto-endereço mb-4 mx-auto">
                 Rua Expedicionário João Hruba, 256<br><br>
-                Umbará - Curitiba - PR
+                Umbará - Curitiba - PR <br><br>
+                <b>Mansão do Bosque </b>
                 </p> 
             </div>
         </div>
     </div>
 </section>
 
-<section class="py-5">
-    <div class="container">
-        <div class="row g-4 text-center">
-            <div class="col-md-6">
-                <div class="p-4 border-0 shadow-sm rounded-4 bg-white h-100">
-                    <h4 style="color: var(--highlight-color);">📍 Localização</h4>
-                    <p class="mb-0">Espaço das Festas Real<br>Rua das Flores, 1500 - Curitiba/PR</p>
-                    <a href="#" class="btn btn-link btn-sm text-decoration-none"
-                        style="color: var(--secondary-color);">Ver no Maps</a>
-                </div>
-            </div>
-            <div class="col-md-6">
-                <div class="p-4 border-0 shadow-sm rounded-4 bg-white h-100">
-                    <h4 style="color: var(--highlight-color);">⏰ Horário</h4>
-                    <p class="mb-0">Sábado, 30 de Março de 2026<br>A recepção começa às 19:30</p>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
+<div class="banner-full-container">
+    <img src="{% static 'img/REBECA 2.png' %}" alt="" class="img-full-ponta-a-ponta">
+</div>
 
-<section class="pb-5">
-    <div class="container text-center">
-        <div class="d-grid gap-3 d-sm-flex justify-content-sm-center">
+<section class="section-hero text-center py-5" style="background-color: var(--bg-light);">
+    <div class="container">
+        <!-- Bloco 1: RSVP -->
+        <div class="hero-title-container w-100 mb-5 pb-5">
+            <p class="text-title2 mb-4 mx-auto">
+                CONFIRME SUA PRESENÇA
+            </p>
+            <p class="texto-apresentacao mb-4 mx-auto" style="max-width: 600px;">
+                Pedimos que confirme sua presença e de acompanhantes até o dia 25/05.
+            </p> 
             <button type="button" class="btn btn-primary btn-lg px-5 rounded-pill shadow" data-bs-toggle="modal"
                 data-bs-target="#modalRSVP">
                 Confirmar Presença
             </button>
-            <a href="{% url 'lista_presentes' %}" class="btn btn-outline-dark btn-lg px-5 rounded-pill">
+        </div>
+
+        <!-- Linha divisória sutil (Opcional, remova se não desejar) -->
+        <hr class="mx-auto mb-5" style="width: 50px; opacity: 0.1; border-top: 2px solid var(--primary-color);">
+
+        <!-- Bloco 2: Presentes -->
+        <div class="hero-title-container w-100 mt-5">
+            <p class="text-title2 mb-4 mx-auto">
+                SUGESTÃO DE PRESENTES
+            </p>
+            <p class="texto-apresentacao mb-4 mx-auto" style="max-width: 600px;">
+                O presente mais especial será ter você comigo!  Mas, se quiser me presentear deixo aqui algumas sugestões.
+            </p> 
+            <div class="gift-container mb-4">
+                <img src="{% static 'img/GIFT.png' %}" alt="Presente" class="img-drink d-block mx-auto">
+            </div>
+            <a href="{% url 'lista_presentes' %}" class="btn btn-primary btn-lg px-5 rounded-pill shadow">
                 Lista de Presentes
             </a>
+        </div>
+        <!-- Bloco 2: Presentes -->
+        <div class="hero-title-container w-100 mt-5">
+            <p class="text-title2 mb-4 mx-auto">
+                Te espero lá!
+            </p>
+            <p class="texto-apresentacao mb-4 mx-auto" style="max-width: 600px;">
+                Vai ser mágico ter você comigo nessa noite tão especial.
+            </p> 
+            <div class="gift-container mb-4">
+                <img src="{% static 'img/CORAÇÃO.png' %}" alt="Presente" class="img-drink d-block mx-auto">
+            </div>
         </div>
     </div>
 </section>
