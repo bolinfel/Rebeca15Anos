@@ -98,11 +98,13 @@ body {
 
 /* Imagem TÍTULO.png */
 .titulo-principal {
-    /* No celular: min 280px | No PC: max 1000px */
-    width: clamp(280px, 75vw, 1200px); 
-    height: auto;
+    width: 100%;            /* No mobile, ela ocupa 90% da largura da tela */
+    max-width: 1000px;     /* No computador, ela não passa de 1000px (ajuste conforme o gosto) */
+    height: auto;          /* Mantém a proporção */
     display: block;
-    margin: 0 auto;
+    margin: 0 auto;        /* Centraliza */
+    /* Evita que a imagem 'vaze' em telas muito pequenas */
+    box-sizing: border-box;
 }
 
 /* Foto da Rebeca */
@@ -175,6 +177,26 @@ body {
 .texto-endereço{
     color: var(--primary-color);
     font-size: clamp(1.7rem, 3vw, 2.6rem); 
+    line-height: 1;
+}
+.texto-nome-local
+{
+    font-family: 'LoveLance', serif;
+    color: var(--primary-color);
+    font-size: clamp(1.7rem, 3vw, 2.6rem); 
+    line-height: 1;
+
+}
+
+.texto-explicação{
+    color: var(#3f3f3f);
+    font-size: clamp(1rem, 2vw, 1.4rem); 
+    line-height: 1;
+}
+
+.texto-explicação2{
+    color: var(#3f3f3f);
+    font-size: clamp(1rem, 1vw, 1.4rem); 
     line-height: 1;
 }
 

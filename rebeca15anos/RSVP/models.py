@@ -13,16 +13,13 @@ class Evento(models.Model):
 
 class Convidado(models.Model):
     primeiro_nome = models.CharField(max_length=50)
-    ultimo_nome = models.CharField(max_length=50)
     email = models.EmailField(unique=True)
     telefone = models.CharField(max_length=20)
-    idade = models.PositiveIntegerField(null=True, blank=True) # Novo campo
     status = models.CharField(max_length=15, default='CONFIRMADO')
-    comentarios = models.TextField(blank=True, null=True)
     data_resposta = models.DateTimeField(auto_now=True)
 
     def __str__(self):
-        return f"{self.primeiro_nome} {self.ultimo_nome}"
+        return self.primeiro_nome
 
 class Presente(models.Model):
     nome = models.CharField(max_length=100)
@@ -39,8 +36,6 @@ class Presente(models.Model):
 class Acompanhante(models.Model):
     convidado_principal = models.ForeignKey(Convidado, on_delete=models.CASCADE, related_name='acompanhantes')
     primeiro_nome = models.CharField(max_length=50)
-    ultimo_nome = models.CharField(max_length=50)
-    idade = models.PositiveIntegerField(null=True, blank=True) # Novo campo
 
     def __str__(self):
         return f"{self.primeiro_nome} (Acomp. de {self.convidado_principal.primeiro_nome})"

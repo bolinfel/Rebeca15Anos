@@ -9,6 +9,7 @@ from django.contrib.auth.mixins import LoginRequiredMixin, UserPassesTestMixin
 from django.http import HttpResponse
 from django.template.loader import get_template
 from xhtml2pdf import pisa
+from django.contrib import messages
 
 class HomeRSVPView(SuccessMessageMixin, CreateView):
     model = Convidado
@@ -29,15 +30,11 @@ class HomeRSVPView(SuccessMessageMixin, CreateView):
             from .models import Acompanhante
             for i in range(1, qtd + 1):
                 p_nome = self.request.POST.get(f'acomp_primeiro_{i}')
-                u_nome = self.request.POST.get(f'acomp_ultimo_{i}')
-                idade_acomp = self.request.POST.get(f'acomp_idade_{i}') # Novo
                 
-                if p_nome and u_nome:
+                if p_nome:
                     Acompanhante.objects.create(
                         convidado_principal=self.object,
                         primeiro_nome=p_nome,
-                        ultimo_nome=u_nome,
-                        idade=idade_acomp if idade_acomp else None
                     )
             
             return super().form_valid(form)
@@ -92,9 +89,30 @@ class AdminRequiredMixin(LoginRequiredMixin, UserPassesTestMixin):
 class DashboardView(AdminRequiredMixin, TemplateView):
     template_name = 'RSVP/dashboard.html'
 
+    def post(self, request, *args, **kwargs):
+        # Lógica para Deletar
+        if 'btn_excluir' in request.POST:
+            convidado_id = request.POST.get('convidado_id')
+            convidado = get_object_or_404(Convidado, id=convidado_id)
+            convidado.delete()
+            messages.success(request, "Convidado removido com sucesso!")
+        
+        # Lógica para Editar (Simples)
+        elif 'btn_editar' in request.POST:
+            convidado_id = request.POST.get('convidado_id')
+            convidado = get_object_or_404(Convidado, id=convidado_id)
+            convidado.primeiro_nome = request.POST.get('primeiro_nome')
+            convidado.ultimo_nome = request.POST.get('ultimo_nome')
+            convidado.telefone = request.POST.get('telefone')
+            convidado.email = request.POST.get('email')
+            convidado.save()
+            messages.success(request, f"Dados de {convidado.primeiro_nome} atualizados!")
+
+        return redirect('dashboard') # Ajuste para o nome da sua url
+
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
-        convidados = Convidado.objects.all().prefetch_related('acompanhantes')
+        convidados = Convidado.objects.all().prefetch_related('acompanhantes').order_by('-id')
         
         context['convidados'] = convidados
         context['total_convidados'] = convidados.count()
