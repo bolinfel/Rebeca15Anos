@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        @page {
+            size: a4;
+            margin: 1.5cm; /* Margem um pouco maior para centralizar visualmente no papel */
+        }
+
+        body { 
+            font-family: 'Helvetica', 'Arial', sans-serif; 
+            font-size: 11px; 
+            color: #333;
+            line-height: 1.4;
+        }
+
+        .header { 
+            text-align: center; 
+            border-bottom: 2px solid #1b518f; 
+            padding-bottom: 15px; 
+            margin-bottom: 30px;
+            width: 100%;
+        }
+
+        h1 { 
+            color: #1b518f; 
+            margin: 0; 
+            font-size: 20px; 
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Centralização e Ajuste da Tabela */
+        .table-container {
+            width: 100%;
+        }
+
+        table { 
+            width: 100%; 
+            border-collapse: collapse; 
+            table-layout: fixed; /* Mantém as colunas alinhadas */
+            margin: 0 auto; /* Garante centralização horizontal */
+        }
+
+        th { 
+            background-color: #f1f4f8; 
+            text-align: left; 
+            padding: 10px; 
+            border-bottom: 2px solid #1b518f;
+            color: #1b518f;
+            font-weight: bold;
+            text-transform: uppercase;
+            font-size: 10px;
+        }
+
+        td { 
+            padding: 8px 10px; 
+            border-bottom: 1px solid #eee; 
+            vertical-align: middle;
+            word-wrap: break-word;
+        }
+
+        /* Definindo 50% para cada coluna já que agora são apenas duas */
+        .col-nome    { width: 55%; }
+        .col-contato { width: 45%; }
+
+        /* Estilo para o Convidado Principal */
+        .row-convidado { 
+            background-color: #fcfcfc; 
+        }
+        
+        .nome-principal {
+            font-weight: bold;
+            color: #1b518f;
+            font-size: 12px;
+        }
+
+        /* Estilo para Acompanhantes */
+        .acomp { 
+            color: #666; 
+            font-size: 10px; 
+            background-color: #ffffff;
+        }
+
+        .acomp-icon {
+            color: #ccc;
+            padding-left: 15px;
+        }
+
+        .contato-texto {
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>Lista de Convidados - 15 Anos Rebeca</h1>
+    </div>
+
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th class="col-nome">Nome do Convidado</th>
+                    <th class="col-contato">Contato / Vínculo</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for c in convidados %}
+                <!-- Linha do Convidado Principal -->
+                <tr class="row-convidado">
+                    <td class="nome-principal">
+                        {{ c.primeiro_nome }} {{ c.ultimo_nome }}
+                    </td>
+                    <td>
+                        {{ c.telefone|default:"-" }}
+                    </td>
+                </tr>
+                
+                <!-- Linhas dos Acompanhantes -->
+                {% for a in c.acompanhantes.all %}
+                <tr class="acomp">
+                    <td class="acomp-icon">
+                        &nbsp;&nbsp;&nbsp;• {{ a.primeiro_nome }} {{ a.ultimo_nome }}
+                    </td>
+                    <td class="contato-texto">
+                        (Acompanhante de {{ c.primeiro_nome }})
+                    </td>
+                </tr>
+                {% endfor %}
+                
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>

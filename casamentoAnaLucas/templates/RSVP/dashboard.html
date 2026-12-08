@@ -1,0 +1,131 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container py-5">
+    <!-- Cabeçalho -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="fw-bold mb-0">Painel de Controle</h2>
+            <p class="text-muted">Gerencie as confirmações de presença</p>
+        </div>
+        <div class="d-flex gap-2">
+            <a href="{% url 'exportar_pdf' %}" class="btn btn-danger rounded-pill">
+                <i class="bi bi-file-earmark-pdf"></i> PDF
+            </a>
+        </div>
+    </div>
+
+    <!-- Cards de Resumo (Mantidos) -->
+    <div class="row g-4 mb-5">
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm rounded-4 bg-primary text-white p-3">
+                <h6 class="small">Total de Pessoas</h6>
+                <h2 class="fw-bold">{{ total_geral }}</h2>
+            </div>
+        </div>
+        <!-- ... outros cards ... -->
+    </div>
+
+    <!-- Tabela de Gestão -->
+    <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
+        <div class="table-responsive">
+            <table class="table table-hover mb-0 align-middle">
+                <thead class="bg-light">
+                    <tr>
+                        <th>Convidado</th>
+                        <th>Contato</th>
+                        <th>Acomp.</th>
+                        <th>Observações</th>
+                        <th class="text-center">Ações</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for c in convidados %}
+                    <tr class="table-secondary fw-bold">
+                        <td>{{ c.primeiro_nome }} {{ c.ultimo_nome }} <br><small class="fw-normal">Idade: {{ c.idade|default:"-" }}</small></td>
+                        <td>{{ c.telefone }} <br><small class="text-muted fw-normal">{{ c.email }}</small></td>
+                        <td><span class="badge bg-primary rounded-pill">{{ c.acompanhantes.count }}</span></td>
+                        <td><small class="fw-normal">{{ c.comentarios|truncatechars:20 }}</small></td>
+                        <td class="text-center">
+                            <div class="btn-group">
+                                <button class="btn btn-sm btn-outline-dark border-0" data-bs-toggle="modal" data-bs-target="#modalEditar{{ c.id }}">
+                                    <i class="bi bi-pencil"></i>
+                                </button>
+                                <button class="btn btn-sm btn-outline-danger border-0" data-bs-toggle="modal" data-bs-target="#modalExcluir{{ c.id }}">
+                                    <i class="bi bi-trash"></i>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+
+                    <!-- MODAL EDITAR -->
+                    <div class="modal fade" id="modalEditar{{ c.id }}" tabindex="-1" aria-hidden="true">
+                        <div class="modal-dialog modal-dialog-centered">
+                            <div class="modal-content rounded-4 border-0">
+                                <div class="modal-header">
+                                    <h5 class="fw-bold">Editar Registro</h5>
+                                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                                </div>
+                                <form method="post">
+                                    {% csrf_token %}
+                                    <input type="hidden" name="convidado_id" value="{{ c.id }}">
+                                    <div class="modal-body">
+                                        <div class="row g-2 mb-3">
+                                            <div class="col">
+                                                <label class="small fw-bold">Nome</label>
+                                                <input type="text" name="primeiro_nome" value="{{ c.primeiro_nome }}" class="form-control rounded-pill">
+                                            </div>
+                                            <div class="col">
+                                                <label class="small fw-bold">Sobrenome</label>
+                                                <input type="text" name="ultimo_nome" value="{{ c.ultimo_nome }}" class="form-control rounded-pill">
+                                            </div>
+                                        </div>
+                                        <div class="mb-3">
+                                            <label class="small fw-bold">Telefone</label>
+                                            <input type="text" name="telefone" value="{{ c.telefone }}" class="form-control rounded-pill">
+                                        </div>
+                                        <div class="mb-3">
+                                            <label class="small fw-bold">E-mail</label>
+                                            <input type="email" name="email" value="{{ c.email }}" class="form-control rounded-pill">
+                                        </div>
+                                    </div>
+                                    <div class="modal-footer">
+                                        <button type="submit" name="btn_editar" class="btn btn-primary w-100 rounded-pill">Salvar Alterações</button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- MODAL EXCLUIR -->
+                    <div class="modal fade" id="modalExcluir{{ c.id }}" tabindex="-1" aria-hidden="true">
+                        <div class="modal-dialog modal-sm modal-dialog-centered">
+                            <div class="modal-content rounded-4 border-0">
+                                <div class="modal-body text-center p-4">
+                                    <i class="bi bi-exclamation-triangle text-danger display-4"></i>
+                                    <h5 class="fw-bold mt-3">Excluir Registro?</h5>
+                                    <p class="small text-muted">Isso removerá <strong>{{ c.primeiro_nome }}</strong> e todos os seus acompanhantes.</p>
+                                    <form method="post">
+                                        {% csrf_token %}
+                                        <input type="hidden" name="convidado_id" value="{{ c.id }}">
+                                        <button type="submit" name="btn_excluir" class="btn btn-danger w-100 rounded-pill mb-2">Sim, Excluir</button>
+                                        <button type="button" class="btn btn-light w-100 rounded-pill" data-bs-dismiss="modal">Cancelar</button>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    {% for a in c.acompanhantes.all %}
+                    <tr>
+                        <td class="ps-5 text-muted small"><i class="bi bi-arrow-return-right"></i> {{ a.primeiro_nome }} {{ a.ultimo_nome }}</td>
+                        <td class="small">{{ a.idade|default:"-" }}</td>
+                        <td colspan="3" class="text-muted small italic text-end pe-4">Acompanhante</td>
+                    </tr>
+                    {% endfor %}
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

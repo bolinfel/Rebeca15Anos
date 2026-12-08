@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ana &amp; Lucas — Casamento</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya+SC:wght@400;500&family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f8f4ec;
+  --ink:#1c1416;
+  --wine:#4a1f24;
+  --sand:#e8c9a6;
+  --serif:'Cormorant Garamond',Georgia,serif;
+  --sc:'Alegreya SC',Georgia,serif;
+  --sans:'Inter',Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:56px}
+body{background:var(--bg);color:var(--ink);font-family:var(--serif);font-size:20px;line-height:1.35}
+a{color:inherit;text-decoration:none}
+a:focus-visible{outline:2px solid var(--wine);outline-offset:3px}
+
+/* Menu */
+.nav{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:center;
+  height:48px;background:var(--bg);padding:0 16px}
+.nav .logo{position:absolute;left:16px;font-size:26px;letter-spacing:1px}
+.nav ul{display:flex;gap:40px;list-style:none;font-size:16px;letter-spacing:.5px;text-transform:uppercase}
+.nav ul a:hover{color:var(--wine)}
+
+/* Hero */
+.hero{position:relative;min-height:420px;display:grid;place-items:center;text-align:center;
+  background:#2a2a2e url('images/hero.jpg') center/cover no-repeat;color:var(--sand)}
+.hero::before{content:"";position:absolute;inset:0;background:rgba(10,10,20,.25)}
+.hero > div{position:relative;padding:40px 20px}
+.hero small{display:block;font-family:var(--sans);font-size:10px;letter-spacing:2.5px;text-transform:uppercase;margin-bottom:10px}
+.hero h1{font-weight:400;font-size:clamp(56px,10vw,84px);line-height:1}
+.hero p{font-weight:600;font-size:18px;margin-top:10px}
+
+/* Intro */
+.quote{max-width:1100px;margin:28px auto 0;padding:14px 26px;text-align:center;
+  font-family:var(--sc);font-size:clamp(17px,2.4vw,22px);letter-spacing:.5px;color:var(--wine);
+  border-left:3px solid var(--ink);border-right:3px solid var(--ink);border-radius:2px}
+.intro{max-width:1100px;margin:30px auto 40px;padding:0 24px;display:grid;
+  grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.intro p{text-align:justify;hyphens:auto;margin-bottom:1.3em;max-width:46ch}
+.photo{aspect-ratio:1/0.93;background:#b9a98f url('images/casal.jpg') center/cover no-repeat;
+  border-radius:52% 48% 46% 54% / 40% 52% 48% 60%}
+
+/* Save the date */
+.save{background:var(--wine);color:var(--sand);text-align:center;padding:48px 20px 44px}
+.save .when{font-size:24px}
+.save h2{font-weight:400;font-size:clamp(60px,10vw,84px);line-height:1.1;margin:6px 0 14px}
+.save .place{font-size:24px}
+.save .addr{font-size:18px;margin-top:2px}
+.btn{display:inline-block;margin-top:24px;padding:11px 22px;background:var(--sand);color:var(--wine);
+  font-family:var(--sans);font-size:9px;font-weight:500;letter-spacing:2px;text-transform:uppercase}
+.btn:hover{background:#f1dcc2}
+
+/* Detalhes */
+.info{max-width:1100px;margin:0 auto;padding:24px 24px 64px;display:grid;
+  grid-template-columns:repeat(3,1fr);text-align:center;border-bottom:1px solid #c9c0b0}
+.info{border-bottom:none;position:relative}
+.info::after{content:"";position:absolute;left:24px;right:24px;bottom:56px;border-bottom:1px solid #c9c0b0}
+.info{padding-bottom:110px}
+.info small{display:block;font-family:var(--sans);font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--wine);margin-bottom:6px}
+.info span{font-size:18px}
+.info a:hover span{text-decoration:underline}
+
+@media (max-width:760px){
+  .nav .logo{display:none}
+  .nav ul{gap:16px;font-size:12px}
+  .intro{grid-template-columns:1fr;gap:28px}
+  .intro p{max-width:none}
+  .info{grid-template-columns:1fr;gap:20px}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="#topo">A&amp;L</a>
+  <ul>
+    <li><a href="#lista-de-presentes">Lista de presentes</a></li>
+    <li><a href="#save-the-date">Save the date</a></li>
+    <li><a href="#confirmacao">Confirmação de presença</a></li>
+  </ul>
+</nav>
+
+<header class="hero" id="topo">
+  <div>
+    <small>Junto com suas famílias</small>
+    <h1>Ana &amp; Lucas</h1>
+    <p>convidam vocês para celebrar seu casamento</p>
+  </div>
+</header>
+
+<p class="quote">Alguns momentos merecem ser celebrados ao lado de quem amamos.</p>
+
+<section class="intro">
+  <div>
+    <p>Entre tantos caminhos, escolhemos caminhar juntos. E queremos convidar vocês para compartilhar conosco uma noite especial, reunindo pessoas importantes para a nossa história.</p>
+    <p>Será um jantar para celebrar nosso casamento, brindar ao amor, à vida compartilhada e aos novos capítulos que começam agora.</p>
+  </div>
+  <div class="photo" role="img" aria-label="Foto de Ana e Lucas"></div>
+</section>
+
+<section class="save" id="save-the-date">
+  <p class="when">27 Fevereiro às 19 horas</p>
+    <h2>Save the Date</h2>
+  <p class="place">La Campesina</p>
+  <p class="addr"><a href="https://maps.google.com/?q=Rua+Alameda+Dr.+Carlos+de+Carvalho+658+Curitiba" target="_blank" rel="noopener">Rua Alameda Dr. Carlos de Carvalho 658 ↗</a></p>
+  <!-- Troque o link abaixo pelo seu link de evento do Google Agenda -->
+  <a class="btn" href="#" target="_blank" rel="noopener">Save the Date ↗</a>
+</section>
+
+<section class="info">
+  <a href="#"><small>Cardápio</small><span>Comida Italiana ↗</span></a>
+  <a href="#"><small>Dress code</small><span>Esporte Fino ↗</span></a>
+  <div><small>Estacionamento</small><span>Disponível no local</span></div>
+</section>
+
+<!-- Âncoras para as outras seções do menu -->
+<section id="lista-de-presentes"></section>
+<section id="confirmacao"></section>
+
+</body>
+</html>

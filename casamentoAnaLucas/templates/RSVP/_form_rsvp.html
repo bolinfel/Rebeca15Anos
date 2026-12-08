@@ -1,0 +1,46 @@
+<form method="post" id="rsvpForm">
+    {% csrf_token %}
+    <div class="mb-3 px-4">
+        <label class="form-label fw-bold small">Nome Completo</label>
+        {{ form.primeiro_nome }}
+    </div>
+
+    <div class="mb-3 px-4">
+        <label class="form-label fw-bold small">E-mail</label>
+        {{ form.email }}
+    </div>
+
+    <div class="mb-3 px-4">
+        <label class="form-label fw-bold small">Telefone</label>
+        {{ form.telefone }}
+    </div>
+
+    <div class="mb-3 px-4">
+        <label class="form-label fw-bold small">Quantos convidados deste convite irão comparecer? (Alem do titular do convite)</label>
+        {{ form.qtd_acompanhantes }}
+    </div>
+
+    <div id="acompanhantesContainer" class="px-4"></div>
+
+    <div class="d-grid p-4">
+        <button type="submit" class="btn btn-primary btn-lg rounded-pill shadow">Confirmar Agora</button>
+    </div>
+</form>
+
+<script>
+document.getElementById('id_qtd_acompanhantes').addEventListener('input', function(e) {
+    const qtd = parseInt(e.target.value) || 0;
+    const container = document.getElementById('acompanhantesContainer');
+    container.innerHTML = ''; 
+
+    for (let i = 1; i <= qtd; i++) {
+        container.innerHTML += `
+            <div class="card bg-light border-0 mb-3 p-3 rounded-4 shadow-sm">
+                <h6 class="fw-bold mb-3" style="color: var(--highlight-color);">Convidado ${i}</h6>
+                    <div class="col-6">
+                        <input type="text" name="acomp_primeiro_${i}" class="form-control form-control-sm rounded-pill" placeholder="Nome Completo" required>
+                    </div>
+        `;
+    }
+});
+</script>

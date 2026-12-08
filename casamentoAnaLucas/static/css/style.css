@@ -1,0 +1,230 @@
+:root {
+    /* Paleta Principal */
+    --primary-color: #1b518f;
+    --secondary-color: #95A5A6;
+    --highlight-color: #D4AF37;
+    
+    /* Cores de Apoio */
+    --bg-light: #FDFDFD;
+    --text-dark: #333333;
+    --success-color: #27AE60;
+    --accent-soft: #F4EBD0;
+}
+
+/* Registro das fontes customizadas */
+@font-face {
+    font-family: 'NovaQuinta';
+    src: url('../fonts/NovaQuinta_PERSONAL_USE_ONLY.otf') format('opentype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'LoveLance';
+    src: url('../fonts/Zetafonts - Lovelace Text Regular.otf') format('truetype');
+}
+
+@font-face {
+    font-family: 'Glacial Indifference';
+    src: url('../fonts/GlacialIndifference-Regular.otf') format('truetype');
+}
+
+/* Configurações Gerais */
+body {
+    background-color: var(--bg-light);
+    color: var(--text-dark);
+    font-family: 'Glacial Indifference', Tahoma, Geneva, Verdana, sans-serif;
+    scroll-behavior: smooth;
+    overflow-x: hidden; /* Evita scroll horizontal indesejado */
+}
+
+/* Cabeçalho */
+.navbar {
+    background-color: white !important;
+    border-bottom: 3px solid var(--highlight-color);
+}
+
+.navbar-brand, .nav-link {
+    color: var(--primary-color) !important;
+    font-weight: 600;
+}
+
+.nav-link:hover {
+    color: var(--highlight-color) !important;
+}
+
+/* Botões Customizados */
+.btn-primary {
+    background-color: var(--primary-color) !important;
+    border-color: var(--primary-color) !important;
+    transition: transform 0.2s;
+}
+
+.btn-primary:hover {
+    background-color: var(--highlight-color) !important;
+    border-color: var(--highlight-color) !important;
+    transform: translateY(-2px);
+}
+
+/* Container para a imagem de topo (ponta a ponta) */
+.banner-full-container {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    display: block;
+}
+
+.img-full-ponta-a-ponta {
+    width: 100vw;
+    height: auto;
+    display: block;
+    object-fit: cover;
+}
+
+/* Seções da Home */
+.section-hero {
+    background-color: var(--accent-soft);
+    padding: 20px 0 60px 0;
+}
+
+/* --- ESTILIZAÇÃO RESPONSIVA DAS IMAGENS --- */
+
+.hero-title-container {
+    width: 100%;
+    text-align: center;
+    padding: 0 10px;
+}
+
+/* Imagem TÍTULO.png */
+.titulo-principal {
+    width: 100%;            /* No mobile, ela ocupa 90% da largura da tela */
+    max-width: 1000px;     /* No computador, ela não passa de 1000px (ajuste conforme o gosto) */
+    height: auto;          /* Mantém a proporção */
+    display: block;
+    margin: 0 auto;        /* Centraliza */
+    /* Evita que a imagem 'vaze' em telas muito pequenas */
+    box-sizing: border-box;
+}
+
+/* Foto da Rebeca */
+.foto-rebeca-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 40px 0;
+}
+
+.img-rebeca {
+    /* No mobile ocupa quase tudo | No PC trava em 600px */
+    width: 100vw;
+    max-width: 900px;
+    height: auto;
+    transition: transform 0.3s ease;
+}
+
+.img-rebeca:hover {
+    transform: scale(1.03);
+}
+
+/* Imagem DATA.png */
+.img-data {
+    /* O segredo: trocar 400px por algo menor, como 280px ou 80% */
+    width: clamp(280px, 85vw, 600px); 
+    height: auto;
+    display: block;
+    margin: 0 auto;
+}
+
+.img-data-container {
+    display: block; /* Simplifique de flex para block se o objetivo é só centralizar com margin auto */
+    width: 100%;
+    text-align: center;
+}
+
+/* Imagem DRINK.png */
+.drink-container {
+    margin-top: 20px;
+    display: flex;
+    justify-content: center;
+}
+
+.img-drink {
+    width: clamp(150px, 35vw, 300px);
+    height: auto;
+    display: block;
+}
+
+/* --- TIPOGRAFIA --- */
+
+.texto-apresentacao {
+    color: var(--primary-color);
+    /* Tamanho equilibrado para leitura (1.2rem no mobile, 1.6rem no PC) */
+    font-size: clamp(1.2rem, 3vw, 1.6rem); 
+    line-height: 1.7;
+    font-weight: 400;
+}
+
+.text-title2 {
+    font-family: 'LoveLance', serif;
+    color: var(--primary-color);
+    font-size: clamp(1.8rem, 10vw, 3rem);
+    line-height: 1.2;
+    font-weight: 400;
+    text-transform: none;
+}
+
+.texto-endereço{
+    color: var(--primary-color);
+    font-size: clamp(1.7rem, 3vw, 2.6rem); 
+    line-height: 1;
+}
+.texto-nome-local
+{
+    font-family: 'LoveLance', serif;
+    color: var(--primary-color);
+    font-size: clamp(1.7rem, 3vw, 2.6rem); 
+    line-height: 1;
+
+}
+
+.texto-explicação{
+    color: var(#3f3f3f);
+    font-size: clamp(1rem, 2vw, 1.4rem); 
+    line-height: 1;
+}
+
+.texto-explicação2{
+    color: var(#3f3f3f);
+    font-size: clamp(1rem, 1vw, 1.4rem); 
+    line-height: 1;
+}
+
+/* --- COMPONENTES --- */
+
+.card-rsvp {
+    border-top: 5px solid var(--highlight-color);
+    border-radius: 15px;
+}
+
+.alert-deadline {
+    background-color: var(--primary-color);
+    color: white;
+    border-left: 5px solid var(--highlight-color);
+}
+
+.form-control:focus {
+    border-color: var(--highlight-color);
+    box-shadow: 0 0 0 0.25rem rgba(212, 175, 55, 0.25);
+}
+
+/* Ajustes específicos para telas muito pequenas */
+@media (max-width: 480px) {
+    .section-hero {
+        padding: 20px 10px;
+    }
+    
+    .texto-apresentacao {
+        padding: 0 10px;
+    }
+}

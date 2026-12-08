@@ -1,0 +1,161 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+{% if messages %}
+<div class="container mt-3">
+    {% for message in messages %}
+    <div class="alert alert-success alert-dismissible fade show shadow-sm text-center border-0" role="alert"
+        style="border-left: 5px solid var(--success-color) !important;">
+        <strong>✨ {{ message }}</strong>
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+    {% endfor %}
+</div>
+{% endif %}
+
+<div class="banner-full-container">
+    <img src="{% static 'img/TOPO.png' %}" alt="Destaque 15 Anos Rebeca" class="img-full-ponta-a-ponta">
+</div>
+
+<section class="section-hero text-center py-3" style="background-color: var(--bg-light);">
+    <div class="container">
+        <div class="text-center">
+            <div class="hero-title-container w-100">
+                <img src="{% static 'img/TÍTULO.png' %}" class="titulo-principal d-block mx-auto">
+            </div>
+        </div>
+
+        <div class="foto-rebeca-container mt-5">
+            <img src="{% static 'img/Rebeca.png' %}" alt="Rebeca" class="img-rebeca">
+        </div>
+
+        <div class="py-3">
+            <p class="texto-apresentacao mb-4 mx-auto" style="max-width: 600px;">
+                Um novo capítulo da minha história está prestes a florescer…<br>
+                Te convido pra celebrar comigo os meus 15 anos, em uma noite mágica.<br>
+                Vem realizar esse sonho comigo?
+            </p> 
+        </div>
+
+        <div class="img-data-container mb-5">
+            <img src="{% static 'img/DATA.png' %}" class="img-data">
+        </div>
+
+        <div class="text-center py-8">
+            <div class="hero-title-container w-100">
+                <p class="text-title2 mb-4 mx-auto">
+                    RECEPÇÃO
+                </p>
+                <div class="drink-container">
+                    <img src="{% static 'img/DRINK.png' %}" alt="Drink" class="img-drink d-block mx-auto">
+                </div>
+                <p class="text-title2 mb-5 mx-auto">
+                    19:00h
+                </p>
+                <p class="texto-endereço mb-4 mx-auto">
+                R. Expedicionário João Hruba, 256<br>Umbará, Curitiba - PR, 81940-433<br><br>
+                </p> 
+                <p class="texto-nome-local">
+                <b>Mansão do Bosque</b>
+                </p> 
+                <a href="https://maps.app.goo.gl/EPxLSVQ51AbVku4SA" target="_blank" class="btn btn-primary btn-lg px-5 rounded-pill shadow">
+                <i class="bi bi-geo-alt-fill me-2"></i>Ver no Maps
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="banner-full-container py-4">
+    <img src="{% static 'img/REBECA 2.png' %}" alt="" class="img-full-ponta-a-ponta">
+</div>
+
+<section class="section-hero text-center py-3" style="background-color: var(--bg-light);">
+    <div class="container">
+        <div class="hero-title-container w-100 mt-5">
+            <p class="text-title2 mb-4 mx-auto">
+                DRESSCODE
+            </p>
+            <p class="texto-apresentacao mb-4 mx-auto" style="max-width: 600px;">
+                Traje esporte fino.
+            </p> 
+            <div class="gift-container mb-4">
+                <img src="{% static 'img/DRESSCODE.png' %}" alt="Presente" class="img-drink d-block mx-auto">
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<div class="banner-full-container">
+    <img src="{% static 'img/REBECA3.png' %}" alt="" class="img-full-ponta-a-ponta">
+</div>
+
+<section class="section-hero text-center py-5" style="background-color: var(--bg-light);">
+    <div class="container">
+        <!-- Bloco 1: RSVP -->
+        <div class="hero-title-container w-100 mb-5 pb-5">
+            <p class="text-title2 mb-4 mx-auto">
+                Será uma alegria ter você comigo neste dia tão especial!
+            </p>
+            <p class="texto-apresentacao mb-4 mx-auto" style="max-width: 600px;">
+                Pedimos que confirme até o dia 25/05.
+            </p> 
+            <button type="button" class="btn btn-primary btn-lg px-5 rounded-pill shadow" data-bs-toggle="modal"
+                data-bs-target="#modalRSVP">
+                Confirmar Presença
+            </button>
+
+        </div>
+
+        <!-- Linha divisória sutil (Opcional, remova se não desejar) -->
+        <hr class="mx-auto mb-5" style="width: 50px; opacity: 0.1; border-top: 2px solid var(--primary-color);">
+
+        <!-- Bloco 2: Presentes -->
+        <div class="hero-title-container w-100 mt-5">
+            <p class="text-title2 mb-4 mx-auto">
+                SUGESTÃO DE PRESENTES
+            </p>
+            <p class="texto-apresentacao mb-4 mx-auto" style="max-width: 600px;">
+                O presente mais especial será ter você comigo!  Mas, se quiser me presentear deixo aqui algumas sugestões.
+            </p> 
+            <div class="gift-container mb-4">
+                <img src="{% static 'img/GIFT.png' %}" alt="Presente" class="img-drink d-block mx-auto">
+            </div>
+            <a href="{% url 'lista_presentes' %}" class="btn btn-primary btn-lg px-5 rounded-pill shadow">
+                Lista de Presentes
+            </a>
+        </div>
+        <!-- Bloco 2: Presentes -->
+        <div class="hero-title-container w-100 mt-5">
+            <p class="text-title2 mb-4 mx-auto">
+                Te espero lá!
+            </p>
+            <p class="texto-apresentacao mb-4 mx-auto" style="max-width: 600px;">
+                Vai ser mágico ter você comigo nessa noite tão especial.
+            </p> 
+            <div class="gift-container mb-4">
+                <img src="{% static 'img/CORAÇÃO.png' %}" alt="Presente" class="img-drink d-block mx-auto">
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="modal fade" id="modalRSVP" tabindex="-1" aria-labelledby="modalRSVPLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 shadow-lg" style="border-radius: 20px;">
+            <div class="modal-header border-0 pb-0">
+                <h4 class="modal-title w-100 text-center fw-bold mt-3" id="modalRSVPLabel"
+                    style="color: var(--primary-color);">
+                    Confirmar Presença
+                </h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body p-0">
+                {% include 'RSVP/_form_rsvp.html' %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
