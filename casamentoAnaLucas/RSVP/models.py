@@ -33,6 +33,14 @@ class Presente(models.Model):
     def __str__(self):
         return self.nome
     
+class PixConfiguracao(models.Model):
+    chave_pix = models.CharField(max_length=77)
+    nome_beneficiario = models.CharField(max_length=25)
+    cidade = models.CharField(max_length=15)
+
+    def __str__(self):
+        return "Configuração Pix"
+
 class Acompanhante(models.Model):
     convidado_principal = models.ForeignKey(Convidado, on_delete=models.CASCADE, related_name='acompanhantes')
     primeiro_nome = models.CharField(max_length=50)

@@ -5,6 +5,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ana &amp; Lucas — Casamento</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://googleapis.com" rel="stylesheet">
@@ -57,9 +59,9 @@ a:focus-visible{outline:2px solid var(--wine);outline-offset:3px}
 .save h2{font-weight:400;font-size:clamp(60px,10vw,84px);line-height:1.1;margin:6px 0 14px}
 .save .place{font-size:24px}
 .save .addr{font-size:18px;margin-top:2px}
-.btn{display:inline-block;margin-top:24px;padding:11px 22px;background:var(--sand);color:var(--wine);
+.wedding-btn{display:inline-block;margin-top:24px;padding:11px 22px;background:var(--sand);color:var(--wine);
   font-family:var(--sans);font-size:9px;font-weight:500;letter-spacing:2px;text-transform:uppercase}
-.btn:hover{background:#f1dcc2}
+.wedding-btn:hover{background:#f1dcc2}
 
 /* Detalhes */
 .info{max-width:1100px;margin:0 auto;padding:24px 24px 64px;display:grid;
@@ -83,50 +85,16 @@ a:focus-visible{outline:2px solid var(--wine);outline-offset:3px}
 <body>
 
 <nav class="nav">
-  <a class="logo" href="#topo">A&amp;L</a>
+  <a class="logo" href="{% url 'home' %}#topo">A&amp;L</a>
   <ul>
-    <li><a href="#lista-de-presentes">Lista de presentes</a></li>
-    <li><a href="#save-the-date">Save the date</a></li>
-    <li><a href="#confirmacao">Confirmação de presença</a></li>
+    <li><a href="{% url 'lista_presentes' %}">Lista de presentes</a></li>
+    <li><a href="{% url 'home' %}#save-the-date">Save the date</a></li>
+    <li><a href="{% url 'home' %}#confirmacao">Confirmação de presença</a></li>
   </ul>
 </nav>
 
-<header class="hero" id="topo">
-  <div>
-    <small>Junto com suas famílias</small>
-    <h1>Ana & Lucas</h1>
-    <p>convidam vocês para celebrar seu casamento</p>
-  </div>
-</header>
+{% block content %}{% endblock %}
 
-<p class="quote">Alguns momentos merecem ser celebrados ao lado de quem amamos.</p>
-
-<section class="intro">
-  <div>
-    <p>Entre tantos caminhos, escolhemos caminhar juntos. E queremos convidar vocês para compartilhar conosco uma noite especial, reunindo pessoas importantes para a nossa história.</p>
-    <p>Será um jantar para celebrar nosso casamento, brindar ao amor, à vida compartilhada e aos novos capítulos que começam agora.</p>
-  </div>
-  <div class="photo" role="img" aria-label="Foto de Ana e Lucas"></div>
-</section>
-
-<section class="save" id="save-the-date">
-  <p class="when">27 Fevereiro às 19 horas</p>
-    <h2>Save the Date</h2>
-  <p class="place">La Campesina</p>
-  <p class="addr"><a href="https://maps.google.com/?q=Rua+Alameda+Dr.+Carlos+de+Carvalho+658+Curitiba" target="_blank" rel="noopener">Rua Alameda Dr. Carlos de Carvalho 658 ↗</a></p>
-  <!-- Troque o link abaixo pelo seu link de evento do Google Agenda -->
-  <a class="btn" href="https://www.google.com/calendar/event?action=TEMPLATE&text=Casamento%20Ana%20e%20Lucas&dates=20260227T190000/20260227T230000&details=Casamento%20de%20Ana%20e%20Lucas&location=Rua%20Alameda%20Dr.%20Carlos%20de%20Carvalho%20658%2C%20Curitiba%2C%20PR%2C%20Brasil" target="_blank" rel="noopener">Save the Date ↗</a>
-</section>
-
-<section class="info">
-  <a href="#"><small>Cardápio</small><span>Comida Italiana ↗</span></a>
-  <a href="#"><small>Dress code</small><span>Esporte Fino ↗</span></a>
-  <div><small>Estacionamento</small><span>Disponível no local</span></div>
-</section>
-
-<!-- Âncoras para as outras seções do menu -->
-<section id="lista-de-presentes"></section>
-<section id="confirmacao"></section>
-
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>

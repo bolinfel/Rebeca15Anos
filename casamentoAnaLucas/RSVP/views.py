@@ -1,15 +1,17 @@
 from django.urls import reverse_lazy
-from django.views.generic import CreateView, ListView, TemplateView
+from django.views.generic import CreateView, TemplateView
 from django.contrib.messages.views import SuccessMessageMixin
-from .models import Convidado, Presente, Acompanhante
-from .forms import RSVPForm
+from django.http import Http404, HttpResponse
+from .models import Convidado, Acompanhante, PixConfiguracao
+from .forms import PixConfiguracaoForm, RSVPForm
 from django.db import transaction
 from django.shortcuts import redirect, get_object_or_404
 from django.contrib.auth.mixins import LoginRequiredMixin, UserPassesTestMixin
-from django.http import HttpResponse
 from django.template.loader import get_template
 from xhtml2pdf import pisa
 from django.contrib import messages
+from .gift_config import load_presentes
+from .pix import build_pix_payload, make_qr_data_uri, parse_amount
 
 class HomeRSVPView(SuccessMessageMixin, CreateView):
     model = Convidado
@@ -39,52 +41,90 @@ class HomeRSVPView(SuccessMessageMixin, CreateView):
             
             return super().form_valid(form)
 
-class ListaPresentesView(ListView):
-    model = Presente
+class ListaPresentesView(TemplateView):
     template_name = 'RSVP/lista_presentes.html'
-    context_object_name = 'presentes'
 
-    def post(self, request, *args, **kwargs):
-        if not request.user.is_staff:
-            # Lógica de reserva para convidados (já existente)
-            if 'btn_reservar' in request.POST:
-                presente = get_object_or_404(Presente, id=request.POST.get('presente_id'))
-                presente.reservado_por_nome = f"{request.POST.get('primeiro_nome')} {request.POST.get('ultimo_nome')}"
-                presente.esta_reservado = True
-                presente.save()
-            return redirect('lista_presentes')
-
-        # Lógica exclusiva para ADMIN (Aniversariante)
-        if 'btn_cadastrar' in request.POST:
-            Presente.objects.create(
-                nome=request.POST.get('nome'),
-                descricao=request.POST.get('descricao'),
-                imagem_url=request.POST.get('imagem_url'),
-                link_compra=request.POST.get('link_compra')
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        presentes = load_presentes()
+        for presente in presentes:
+            amount = parse_amount(presente['valor'])
+            presente['valor_formatado'] = format_brl(amount) if amount else presente['valor']
+            presente['pix_url'] = (
+                reverse_lazy('pix_presente', kwargs={'presente_id': presente['id']})
+                if amount else None
             )
-        
-        elif 'btn_editar' in request.POST:
-            presente = get_object_or_404(Presente, id=request.POST.get('presente_id'))
-            presente.nome = request.POST.get('nome')
-            presente.descricao = request.POST.get('descricao')
-            presente.imagem_url = request.POST.get('imagem_url')
-            presente.link_compra = request.POST.get('link_compra')
-            # Opcional: resetar reserva se o admin desejar
-            if request.POST.get('limpar_reserva') == 'on':
-                presente.esta_reservado = False
-                presente.reservado_por_nome = ""
-            presente.save()
+        context['presentes'] = presentes
+        return context
 
-        elif 'btn_excluir' in request.POST:
-            presente = get_object_or_404(Presente, id=request.POST.get('presente_id'))
-            presente.delete()
+class PixPagamentoView(TemplateView):
+    template_name = 'RSVP/pix.html'
 
-        return redirect('lista_presentes')
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        presente_id = self.kwargs['presente_id']
+        presente = next(
+            (item for item in load_presentes() if item['id'] == presente_id),
+            None,
+        )
+        if presente is None:
+            raise Http404('Presente não encontrado')
+
+        context['presente'] = presente
+        amount = parse_amount(presente['valor'])
+        if amount is None:
+            context['erro'] = 'O valor deste presente ainda não foi configurado.'
+            return context
+
+        context['valor_formatado'] = format_brl(amount)
+        configuracao = PixConfiguracao.objects.filter(pk=1).first()
+        if configuracao is None:
+            context['erro'] = 'A chave Pix ainda não foi configurada.'
+            return context
+
+        try:
+            payload = build_pix_payload(
+                configuracao.chave_pix,
+                configuracao.nome_beneficiario,
+                configuracao.cidade,
+                amount,
+                presente['id'],
+            )
+        except ValueError as error:
+            context['erro'] = str(error)
+            return context
+
+        context['pix_payload'] = payload
+        context['qr_code'] = make_qr_data_uri(payload)
+        return context
 
 # Mixin para garantir que apenas a aniversariante (admin) acesse
 class AdminRequiredMixin(LoginRequiredMixin, UserPassesTestMixin):
     def test_func(self):
         return self.request.user.is_staff
+
+class ConfigurarPixView(AdminRequiredMixin, TemplateView):
+    template_name = 'RSVP/configurar_pix.html'
+    login_url = '/admin/login/'
+
+    def get(self, request, *args, **kwargs):
+        configuracao = PixConfiguracao.objects.filter(pk=1).first()
+        if configuracao is None:
+            configuracao = PixConfiguracao(pk=1)
+        return self.render_to_response({'form': PixConfiguracaoForm(instance=configuracao)})
+
+    def post(self, request, *args, **kwargs):
+        configuracao = PixConfiguracao.objects.filter(pk=1).first()
+        if configuracao is None:
+            configuracao = PixConfiguracao(pk=1)
+
+        form = PixConfiguracaoForm(request.POST, instance=configuracao)
+        if form.is_valid():
+            form.save()
+            messages.success(request, 'Configuração Pix salva.')
+            return redirect('configurar_pix')
+
+        return self.render_to_response({'form': form})
 
 class DashboardView(AdminRequiredMixin, TemplateView):
     template_name = 'RSVP/dashboard.html'
@@ -138,3 +178,8 @@ def exportar_pdf_convidados(request):
     if pisa_status.err:
        return HttpResponse('Erro ao gerar PDF', status=500)
     return response
+
+
+def format_brl(amount):
+    formatted = f'{amount:,.2f}'.replace(',', 'X').replace('.', ',').replace('X', '.')
+    return f'R$ {formatted}'

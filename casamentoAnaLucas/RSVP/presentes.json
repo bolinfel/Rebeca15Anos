@@ -1,0 +1,20 @@
+[
+  {
+    "id": "1",
+    "titulo": "Broch Cardboard Tamanho Real para Viagem",
+    "imagem": "/static/images/broch_cardboard.jpeg",
+    "valor": "300.00"
+  },
+  {
+    "id": "2",
+    "titulo": "Exemplo de presente 2",
+    "imagem": "/static/images/presente-placeholder.svg",
+    "valor": "1.00"
+  },
+  {
+    "id": "3",
+    "titulo": "Exemplo de presente 3",
+    "imagem": "/static/images/presente-placeholder.svg",
+    "valor": "A definir"
+  }
+]

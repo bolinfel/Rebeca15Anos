@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<main class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-12 col-md-8 col-lg-6 text-center">
+            <h1 class="h2 mb-2">Presente para Ana e Lucas</h1>
+            <h2 class="h4 text-muted mb-4">{{ presente.titulo }}</h2>
+            {% if valor_formatado %}<p class="display-6 fw-bold">{{ valor_formatado }}</p>{% endif %}
+
+            {% if erro %}
+            <div class="alert alert-warning" role="alert">{{ erro }}</div>
+            {% if user.is_staff %}
+            <a class="btn btn-primary rounded-pill" href="{% url 'configurar_pix' %}">Configurar chave Pix</a>
+            {% endif %}
+            {% else %}
+            <p class="text-muted">Escaneie o QR Code no aplicativo do seu banco ou copie o código Pix.</p>
+            <img class="img-fluid border rounded-4 p-2 mb-3" src="{{ qr_code }}" alt="QR Code Pix para {{ presente.titulo }}">
+            <label class="form-label fw-semibold d-block text-start" for="pix-payload">Pix copia e cola</label>
+            <textarea class="form-control mb-3" id="pix-payload" rows="4" readonly>{{ pix_payload }}</textarea>
+            <button class="btn btn-primary rounded-pill" id="copy-pix" type="button">Copiar código Pix</button>
+            <p class="small text-muted mt-2" id="copy-feedback" role="status" aria-live="polite"></p>
+            {% endif %}
+
+            <a class="d-block mt-4" href="{% url 'lista_presentes' %}">Voltar à lista de presentes</a>
+        </div>
+    </div>
+</main>
+
+{% if pix_payload %}
+<script>
+document.getElementById('copy-pix').addEventListener('click', async function () {
+    const payload = document.getElementById('pix-payload');
+    const feedback = document.getElementById('copy-feedback');
+    try {
+        await navigator.clipboard.writeText(payload.value);
+        feedback.textContent = 'Código Pix copiado.';
+    } catch (error) {
+        payload.focus();
+        payload.select();
+        feedback.textContent = 'Não foi possível copiar automaticamente. Selecione e copie o código acima.';
+    }
+});
+</script>
+{% endif %}
+{% endblock %}

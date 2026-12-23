@@ -71,6 +71,7 @@ pypdf==6.10.2
 python-bidi==0.6.7
 python-qt-binding==2.2.2
 PyYAML==6.0.3
+qrcode==8.2
 qt-dotgraph==2.7.6
 qt-gui==2.7.6
 qt-gui-cpp==2.7.6

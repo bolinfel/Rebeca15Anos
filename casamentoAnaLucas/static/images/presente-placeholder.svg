@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400">
+  <rect width="600" height="400" fill="#f7f4ed"/>
+  <path d="M170 190h260v150H170z" fill="#471f22"/>
+  <path d="M150 145h300v65H150z" fill="#e8cca9"/>
+  <path d="M280 145h40v195h-40z" fill="#d2a876"/>
+  <path d="M300 145c-95 0-125-90-55-90 35 0 55 42 55 90zm0 0c95 0 125-90 55-90-35 0-55 42-55 90z" fill="none" stroke="#471f22" stroke-width="18"/>
+  <text x="300" y="380" text-anchor="middle" fill="#471f22" font-family="serif" font-size="20">Troque pela imagem do presente</text>
+</svg>
