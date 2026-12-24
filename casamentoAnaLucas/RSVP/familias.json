@@ -388,29 +388,15 @@
     ]
   },
   {
-    "id": "27",
-    "nome": "Família Lucas e Ana (Amigos)",
-    "membros": [
-      {
-        "id": "59",
-        "nome": "Lucas Croisfett Xavier"
-      },
-      {
-        "id": "60",
-        "nome": "Ana Jaguski Olave Jaguski da Silva"
-      }
-    ]
-  },
-  {
     "id": "28",
     "nome": "Família Emily Matuda",
     "membros": [
       {
-        "id": "61",
+        "id": "59",
         "nome": "Emily Matuda"
       },
       {
-        "id": "62",
+        "id": "60",
         "nome": "Erick da Massa"
       }
     ]
@@ -420,7 +406,7 @@
     "nome": "Família Pedro Kenji",
     "membros": [
       {
-        "id": "63",
+        "id": "61",
         "nome": "Pedro Kenji"
       }
     ]
@@ -430,11 +416,11 @@
     "nome": "Família Meiy (Ana Beatriz Medeiros)",
     "membros": [
       {
-        "id": "64",
+        "id": "62",
         "nome": "Ana Beatriz Medeiros"
       },
       {
-        "id": "65",
+        "id": "63",
         "nome": "Nathan"
       }
     ]
@@ -444,7 +430,7 @@
     "nome": "Família Lele (Letícia Juais)",
     "membros": [
       {
-        "id": "66",
+        "id": "64",
         "nome": "Letícia Juais"
       }
     ]
@@ -454,7 +440,7 @@
     "nome": "Família Eduardo Krik",
     "membros": [
       {
-        "id": "67",
+        "id": "65",
         "nome": "Eduardo Krik"
       }
     ]
@@ -464,7 +450,7 @@
     "nome": "Família Rafael Stival Ponestk",
     "membros": [
       {
-        "id": "68",
+        "id": "66",
         "nome": "Rafael Stival Ponestk"
       }
     ]
@@ -474,11 +460,11 @@
     "nome": "Família Nah (Nahegellyn Estevam Galo)",
     "membros": [
       {
-        "id": "69",
+        "id": "67",
         "nome": "Nahegellyn Estevam Galo"
       },
       {
-        "id": "70",
+        "id": "68",
         "nome": "Rafael Ferreira"
       }
     ]
@@ -488,11 +474,11 @@
     "nome": "Família Ana Claudia",
     "membros": [
       {
-        "id": "71",
+        "id": "69",
         "nome": "Ana Claudia Farias"
       },
       {
-        "id": "72",
+        "id": "70",
         "nome": "João Pedro"
       }
     ]
