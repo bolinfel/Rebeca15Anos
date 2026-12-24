@@ -1,45 +1,100 @@
-from django.urls import reverse_lazy
-from django.views.generic import CreateView, TemplateView
-from django.contrib.messages.views import SuccessMessageMixin
+from django.urls import reverse, reverse_lazy
+from django.views.generic import TemplateView
 from django.http import Http404, HttpResponse
-from .models import Convidado, Acompanhante, PixConfiguracao
-from .forms import PixConfiguracaoForm, RSVPForm
-from django.db import transaction
+from .models import Convidado, FamiliaResposta, PixConfiguracao
+from .forms import PixConfiguracaoForm
 from django.shortcuts import redirect, get_object_or_404
 from django.contrib.auth.mixins import LoginRequiredMixin, UserPassesTestMixin
 from django.template.loader import get_template
 from xhtml2pdf import pisa
 from django.contrib import messages
+from .family_config import load_familias, normalizar_nome
 from .gift_config import load_presentes
 from .pix import build_pix_payload, make_qr_data_uri, parse_amount
 
-class HomeRSVPView(SuccessMessageMixin, CreateView):
-    model = Convidado
-    form_class = RSVPForm
+class HomeRSVPView(TemplateView):
     template_name = 'RSVP/home.html'
-    success_url = reverse_lazy('home')
-    success_message = "Confirmação realizada com sucesso!"
 
-    def form_valid(self, form):
-        # Usamos transaction.atomic para garantir que se um acompanhante falhar, nada seja salvo
-        with transaction.atomic():
-            # Salva o convidado principal
-            self.object = form.save()
-            
-            # Pega a quantidade de acompanhantes enviada
-            qtd = int(self.request.POST.get('qtd_acompanhantes', 0))
-            
-            from .models import Acompanhante
-            for i in range(1, qtd + 1):
-                p_nome = self.request.POST.get(f'acomp_primeiro_{i}')
-                
-                if p_nome:
-                    Acompanhante.objects.create(
-                        convidado_principal=self.object,
-                        primeiro_nome=p_nome,
+
+class ConfirmacaoPresencaView(TemplateView):
+    template_name = 'RSVP/confirmacao.html'
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        familias = load_familias()
+        context['query'] = self.request.GET.get('q', '').strip()
+        context['resultados'] = []
+
+        familia_id = self.request.GET.get('familia')
+        if familia_id:
+            familia = next((item for item in familias if item['id'] == familia_id), None)
+            if familia is None:
+                raise Http404('Família não encontrada')
+
+            resposta = FamiliaResposta.objects.filter(familia_id=familia_id).first()
+            context['familia'] = familia
+            context['resposta_salva'] = resposta is not None
+            context['membros_selecionados'] = (
+                set(resposta.membros_presentes) if resposta else set()
+            )
+        elif context['query']:
+            query_normalizada = normalizar_nome(context['query'])
+            if query_normalizada:
+                for familia in familias:
+                    encontrados = [
+                        membro['nome']
+                        for membro in familia['membros']
+                        if query_normalizada in normalizar_nome(membro['nome'])
+                    ]
+                    if encontrados:
+                        context['resultados'].append({
+                            'id': familia['id'],
+                            'nome': familia['nome'],
+                            'encontrados': encontrados,
+                        })
+
+                if len(context['resultados']) == 1:
+                    familia = next(
+                        item for item in familias
+                        if item['id'] == context['resultados'][0]['id']
                     )
-            
-            return super().form_valid(form)
+                    resposta = FamiliaResposta.objects.filter(familia_id=familia['id']).first()
+                    context['familia'] = familia
+                    context['resposta_salva'] = resposta is not None
+                    context['membros_selecionados'] = (
+                        set(resposta.membros_presentes) if resposta else set()
+                    )
+
+        return context
+
+    def post(self, request, *args, **kwargs):
+        familias = load_familias()
+        familia_id = request.POST.get('familia_id', '')
+        familia = next((item for item in familias if item['id'] == familia_id), None)
+        if familia is None:
+            raise Http404('Família não encontrada')
+
+        selecionados = set(request.POST.getlist('membros'))
+        ids_validos = {membro['id'] for membro in familia['membros']}
+        if selecionados - ids_validos:
+            return self.render_to_response({
+                'familia': familia,
+                'membros_selecionados': selecionados,
+                'resposta_salva': False,
+                'erro': 'A seleção contém alguém que não pertence a esta família.',
+            }, status=400)
+
+        membros_presentes = [
+            membro['id'] for membro in familia['membros']
+            if membro['id'] in selecionados
+        ]
+        FamiliaResposta.objects.update_or_create(
+            familia_id=familia_id,
+            defaults={'membros_presentes': membros_presentes},
+        )
+        messages.success(request, 'Confirmação da família registrada.')
+        return redirect(f"{reverse('confirmacao_presenca')}?familia={familia_id}")
+
 
 class ListaPresentesView(TemplateView):
     template_name = 'RSVP/lista_presentes.html'
@@ -155,9 +210,27 @@ class DashboardView(AdminRequiredMixin, TemplateView):
         convidados = Convidado.objects.all().prefetch_related('acompanhantes').order_by('-id')
         
         context['convidados'] = convidados
-        context['total_convidados'] = convidados.count()
-        context['total_acompanhantes'] = Acompanhante.objects.count()
-        context['total_geral'] = context['total_convidados'] + context['total_acompanhantes']
+        familias = {familia['id']: familia for familia in load_familias()}
+        respostas_familias = []
+        respostas = list(FamiliaResposta.objects.order_by('familia_id'))
+        for resposta in respostas:
+            familia = familias.get(resposta.familia_id)
+            nomes = {
+                membro['id']: membro['nome']
+                for membro in familia['membros']
+            } if familia else {}
+            respostas_familias.append({
+                'familia_nome': familia['nome'] if familia else resposta.familia_id,
+                'nomes_presentes': [
+                    nomes.get(membro_id, membro_id)
+                    for membro_id in resposta.membros_presentes
+                ],
+                'respondido_em': resposta.respondido_em,
+            })
+        context['respostas_familias'] = respostas_familias
+        context['total_geral'] = sum(
+            len(resposta.membros_presentes) for resposta in respostas
+        )
         return context
 
 def exportar_pdf_convidados(request):

@@ -36,23 +36,19 @@
 
 <section class="save" id="confirmacao">
   <h2>Confirmação de presença</h2>
-  <p>Será uma alegria celebrar esse momento com vocês.</p>
-  <button class="wedding-btn" type="button" data-bs-toggle="modal" data-bs-target="#modalRSVP">
-    Confirmar presença
-  </button>
+  <p>Digite seu nome para encontrar sua família e confirmar quem estará presente.</p>
+  <form class="mx-auto" style="max-width: 520px;" action="{% url 'confirmacao_presenca' %}" method="get">
+    <label class="visually-hidden" for="busca-convidado">Seu nome</label>
+    <input
+      class="form-control form-control-lg text-center rounded-pill"
+      type="search"
+      id="busca-convidado"
+      name="q"
+      placeholder="Digite seu nome"
+      autocomplete="name"
+      required
+    >
+    <button class="wedding-btn" type="submit">Buscar meu nome</button>
+  </form>
 </section>
-
-<div class="modal fade" id="modalRSVP" tabindex="-1" aria-labelledby="modalRSVPLabel" aria-hidden="true">
-  <div class="modal-dialog modal-dialog-centered">
-    <div class="modal-content border-0 shadow-lg">
-      <div class="modal-header">
-        <h4 class="modal-title" id="modalRSVPLabel">Confirmar presença</h4>
-        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
-      </div>
-      <div class="modal-body p-0">
-        {% include 'RSVP/_form_rsvp.html' %}
-      </div>
-    </div>
-  </div>
-</div>
 {% endblock %}

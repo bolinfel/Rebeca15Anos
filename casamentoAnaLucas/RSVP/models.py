@@ -47,3 +47,12 @@ class Acompanhante(models.Model):
 
     def __str__(self):
         return f"{self.primeiro_nome} (Acomp. de {self.convidado_principal.primeiro_nome})"
+
+
+class FamiliaResposta(models.Model):
+    familia_id = models.CharField(max_length=25, unique=True)
+    membros_presentes = models.JSONField(default=list)
+    respondido_em = models.DateTimeField(auto_now=True)
+
+    def __str__(self):
+        return f"Resposta da família {self.familia_id}"

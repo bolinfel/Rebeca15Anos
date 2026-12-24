@@ -1,0 +1,34 @@
+[
+  {
+    "id": "1",
+    "nome": "Liciani",
+    "membros": [
+      {
+        "id": "1",
+        "nome": "Liciani Xavier"
+      },
+      {
+        "id": "2",
+        "nome": "Jackson Lourenço"
+      },
+      {
+        "id": "3",
+        "nome": "Livia Xavier"
+      },
+      {
+        "id": "4",
+        "nome": "Juan Xavier"
+      }
+    ]
+  },
+  {
+    "id": "familia-exemplo-2",
+    "nome": "Família Exemplo 2",
+    "membros": [
+      {
+        "id": "convidado-exemplo-3",
+        "nome": "Nome do convidado 3"
+      }
+    ]
+  }
+]

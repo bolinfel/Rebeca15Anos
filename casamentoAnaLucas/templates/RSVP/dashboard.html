@@ -25,6 +25,42 @@
         <!-- ... outros cards ... -->
     </div>
 
+    <div class="card border-0 shadow-sm rounded-4 overflow-hidden mb-5">
+        <div class="card-body">
+            <h3 class="h5 fw-bold">Confirmações por família</h3>
+            {% if respostas_familias %}
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead>
+                        <tr>
+                            <th>Família</th>
+                            <th>Quem comparecerá</th>
+                            <th>Última resposta</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for resposta in respostas_familias %}
+                        <tr>
+                            <td>{{ resposta.familia_nome }}</td>
+                            <td>
+                                {% if resposta.nomes_presentes %}
+                                {{ resposta.nomes_presentes|join:", " }}
+                                {% else %}
+                                Ninguém confirmou presença
+                                {% endif %}
+                            </td>
+                            <td>{{ resposta.respondido_em|date:"d/m/Y H:i" }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% else %}
+            <p class="text-muted mb-0">Ainda não há respostas de famílias.</p>
+            {% endif %}
+        </div>
+    </div>
+
     <!-- Tabela de Gestão -->
     <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
         <div class="table-responsive">

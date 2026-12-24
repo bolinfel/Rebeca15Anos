@@ -5,8 +5,10 @@ from django.contrib.auth import get_user_model
 from django.test import TestCase
 from django.urls import reverse
 
-from .models import PixConfiguracao
-from .pix import build_pix_payload, crc16_ccitt
+from .models import FamiliaResposta, PixConfiguracao
+from .family_config import normalizar_nome
+from .gift_config import load_presentes
+from .pix import build_pix_payload, crc16_ccitt, parse_amount
 
 
 class ListaPresentesPageTests(TestCase):
@@ -16,10 +18,16 @@ class ListaPresentesPageTests(TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertTemplateUsed(response, 'RSVP/lista_presentes.html')
         self.assertContains(response, 'Lista de Presentes')
-        self.assertContains(response, 'Exemplo de presente 1')
-        self.assertContains(response, 'A definir')
-        self.assertContains(response, 'col-lg-4')
-        self.assertContains(response, 'Configure o valor')
+        presentes = load_presentes()
+        self.assertEqual(len(response.context['presentes']), len(presentes))
+        for presente in presentes:
+            self.assertContains(response, presente['titulo'])
+        if presentes:
+            self.assertContains(response, 'col-lg-4')
+        if any(parse_amount(presente['valor']) for presente in presentes):
+            self.assertContains(response, 'Gerar Pix')
+        if any(not parse_amount(presente['valor']) for presente in presentes):
+            self.assertContains(response, 'Configure o valor')
         self.assertNotContains(response, 'Alguns momentos merecem ser celebrados')
 
     def test_homepage_renders_the_wedding_content(self):
@@ -27,6 +35,99 @@ class ListaPresentesPageTests(TestCase):
 
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, 'Ana &amp; Lucas')
+        self.assertContains(response, reverse('confirmacao_presenca'))
+
+
+class ConfirmacaoPresencaTests(TestCase):
+    def test_name_normalization_ignores_accents(self):
+        self.assertEqual(normalizar_nome('João da Silva'), normalizar_nome('joao da silva'))
+
+    def test_search_finds_family_without_case_sensitivity(self):
+        response = self.client.get(reverse('confirmacao_presenca'), {'q': 'NOME DO CONVIDADO 1'})
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.context['familia']['id'], 'familia-exemplo-1')
+        self.assertContains(response, 'Nome do convidado 1')
+        self.assertContains(response, 'Nome do convidado 2')
+
+    @patch('RSVP.views.load_familias')
+    def test_duplicate_name_offers_matching_families(self, load_familias):
+        load_familias.return_value = [
+            {
+                'id': 'familia-a',
+                'nome': 'Família A',
+                'membros': [{'id': 'membro-a', 'nome': 'Alex Silva'}],
+            },
+            {
+                'id': 'familia-b',
+                'nome': 'Família B',
+                'membros': [{'id': 'membro-b', 'nome': 'Alex Souza'}],
+            },
+        ]
+
+        response = self.client.get(reverse('confirmacao_presenca'), {'q': 'Alex'})
+
+        self.assertEqual(response.status_code, 200)
+        self.assertNotIn('familia', response.context)
+        self.assertEqual(len(response.context['resultados']), 2)
+
+    def test_family_page_lists_every_member(self):
+        response = self.client.get(
+            reverse('confirmacao_presenca'),
+            {'familia': 'familia-exemplo-1'},
+        )
+
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, 'Nome do convidado 1')
+        self.assertContains(response, 'Nome do convidado 2')
+
+    def test_family_response_saves_only_selected_members(self):
+        response = self.client.post(reverse('confirmacao_presenca'), {
+            'familia_id': 'familia-exemplo-1',
+            'membros': ['convidado-exemplo-2'],
+        })
+
+        self.assertRedirects(
+            response,
+            f"{reverse('confirmacao_presenca')}?familia=familia-exemplo-1",
+        )
+        answer = FamiliaResposta.objects.get(familia_id='familia-exemplo-1')
+        self.assertEqual(answer.membros_presentes, ['convidado-exemplo-2'])
+
+    def test_family_cannot_submit_member_from_another_family(self):
+        response = self.client.post(reverse('confirmacao_presenca'), {
+            'familia_id': 'familia-exemplo-1',
+            'membros': ['convidado-exemplo-3'],
+        })
+
+        self.assertEqual(response.status_code, 400)
+        self.assertFalse(FamiliaResposta.objects.exists())
+
+    def test_family_can_confirm_that_nobody_will_attend(self):
+        self.client.post(reverse('confirmacao_presenca'), {
+            'familia_id': 'familia-exemplo-1',
+        })
+
+        answer = FamiliaResposta.objects.get(familia_id='familia-exemplo-1')
+        self.assertEqual(answer.membros_presentes, [])
+
+    def test_dashboard_summarizes_family_responses_for_staff(self):
+        FamiliaResposta.objects.create(
+            familia_id='familia-exemplo-1',
+            membros_presentes=['convidado-exemplo-2'],
+        )
+        user = get_user_model().objects.create_user(
+            username='organizer',
+            password='test-password',
+            is_staff=True,
+        )
+        self.client.force_login(user)
+
+        response = self.client.get(reverse('dashboard'))
+
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, 'Nome do convidado 2')
+        self.assertEqual(response.context['total_geral'], 1)
 
 
 class PixTests(TestCase):
