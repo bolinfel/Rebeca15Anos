@@ -1,0 +1,5 @@
+Django==6.0.3
+django-bootstrap5==26.2
+gunicorn==23.0.0
+qrcode[pil]==8.2
+xhtml2pdf==0.2.17
