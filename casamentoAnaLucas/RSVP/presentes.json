@@ -7,14 +7,278 @@
   },
   {
     "id": "2",
-    "titulo": "Exemplo de presente 2",
+    "titulo": "Plantas para a casa que a Ana vai deixar morrer",
     "imagem": "/static/images/presente-placeholder.svg",
-    "valor": "1.00"
+    "valor": "60.00"
   },
   {
     "id": "3",
-    "titulo": "Exemplo de presente 3",
+    "titulo": "Um vaso para uma planta que ainda tem esperança",
     "imagem": "/static/images/presente-placeholder.svg",
-    "valor": "A definir"
+    "valor": "45.00"
+  },
+  {
+    "id": "4",
+    "titulo": "Vale vitalício de miojo",
+    "imagem": "/static/images/presente-placeholder.svg",
+    "valor": "150.00"
+  },
+  {
+    "id": "5",
+    "titulo": "Estoque emergencial de café",
+    "imagem": "/static/images/presente-placeholder.svg",
+    "valor": "90.00"
+  },
+  {
+    "id": "6",
+    "titulo": "Uma coleção de canecas",
+    "imagem": "/static/images/presente-placeholder.svg",
+    "valor": "120.00"
+  },
+  {
+    "id": "7",
+    "titulo": "Fundo para comprar potinhos e organizar a vida",
+    "imagem": "/static/images/presente-placeholder.svg",
+    "valor": "100.00"
+  },
+  {
+    "id": "8",
+    "titulo": "Fundo para aprender a falar italiano",
+    "imagem": "/static/images/presente-placeholder.svg",
+    "valor": "300.00"
+  },
+  {
+    "id": "9",
+    "titulo": "Um curso intensivo de gestos italianos",
+    "imagem": "/static/images/presente-placeholder.svg",
+    "valor": "180.00"
+  },
+  {
+    "id": "10",
+    "titulo": "Patrocínio para o primeiro gelato",
+    "imagem": "/static/images/presente-placeholder.svg",
+    "valor": "40.00"
+  },
+  {
+    "id": "11",
+    "titulo": "Um mês de delivery",
+    "imagem": "/static/images/presente-placeholder.svg",
+    "valor": "900.00"
+  },
+  {
+    "id": "12",
+    "titulo": "Uma pizza de domingo",
+    "imagem": "/static/images/presente-placeholder.svg",
+    "valor": "80.00"
+  },
+  {
+    "id": "13",
+    "titulo": "Um estoque de chocolate para emergências",
+    "imagem": "/static/images/presente-placeholder.svg",
+    "valor": "110.00"
+  },
+  {
+    "id": "14",
+    "titulo": "Um ano de café na cama",
+    "imagem": "/static/images/presente-placeholder.svg",
+    "valor": "1500.00"
+  },
+  {
+    "id": "15",
+    "titulo": "Vale-caipirinha para a Ana não virar uma pimenta ardida em dias difíceis",
+    "imagem": "/static/images/presente-placeholder.svg",
+    "valor": "35.00"
+  },
+  {
+    "id": "16",
+    "titulo": "Seguro contra móveis montados ao contrário",
+    "imagem": "/static/images/presente-placeholder.svg",
+    "valor": "250.00"
+  },
+  {
+    "id": "17",
+    "titulo": "Um extintor de incêndio para as primeiras tentativas culinárias",
+    "imagem": "/static/images/presente-placeholder.svg",
+    "valor": "160.00"
+  },
+  {
+    "id": "18",
+    "titulo": "Detector de roupa molhada esquecida na máquina",
+    "imagem": "/static/images/presente-placeholder.svg",
+    "valor": "75.00"
+  },
+  {
+    "id": "19",
+    "titulo": "Kit de ferramentas para pequenos desastres domésticos",
+    "imagem": "/static/images/presente-placeholder.svg",
+    "valor": "220.00"
+  },
+  {
+    "id": "20",
+    "titulo": "Kit marido feliz (Makita, furadeira Bosch, caminhão Scania 113H de controle remoto e camiseta do São Joseense)",
+    "imagem": "/static/images/presente-placeholder.svg",
+    "valor": "2000.00"
+  },
+  {
+    "id": "21",
+    "titulo": "Shampoo de bigode para o Cross",
+    "imagem": "/static/images/presente-placeholder.svg",
+    "valor": "30.00"
+  },
+  {
+    "id": "22",
+    "titulo": "Pista do tubarão da Hot Wheels",
+    "imagem": "/static/images/presente-placeholder.svg",
+    "valor": "280.00"
+  },
+  {
+    "id": "23",
+    "titulo": "Vale 3 flash tattoos baratas",
+    "imagem": "/static/images/presente-placeholder.svg",
+    "valor": "200.00"
+  },
+  {
+    "id": "24",
+    "titulo": "Vale 1 tattoo cara",
+    "imagem": "/static/images/presente-placeholder.svg",
+    "valor": "800.00"
+  },
+  {
+    "id": "25",
+    "titulo": "Cabide industrial para pendurar criança de castigo",
+    "imagem": "/static/images/presente-placeholder.svg",
+    "valor": "130.00"
+  },
+  {
+    "id": "26",
+    "titulo": "Tapete bonito para empurrar a sujeira para debaixo",
+    "imagem": "/static/images/presente-placeholder.svg",
+    "valor": "170.00"
+  },
+  {
+    "id": "27",
+    "titulo": "Almofadas com o rosto do Nicolas Cage",
+    "imagem": "/static/images/presente-placeholder.svg",
+    "valor": "95.00"
+  },
+  {
+    "id": "28",
+    "titulo": "5 abacaxis já descascados",
+    "imagem": "/static/images/presente-placeholder.svg",
+    "valor": "50.00"
+  },
+  {
+    "id": "29",
+    "titulo": "Um espelho instalado ao contrário (só a moldura e um quadro preto)",
+    "imagem": "/static/images/presente-placeholder.svg",
+    "valor": "140.00"
+  },
+  {
+    "id": "30",
+    "titulo": "Luvas sem dedos invertidas (só os dedos)",
+    "imagem": "/static/images/presente-placeholder.svg",
+    "valor": "25.00"
+  },
+  {
+    "id": "31",
+    "titulo": "Um estoque de parmesão",
+    "imagem": "/static/images/presente-placeholder.svg",
+    "valor": "190.00"
+  },
+  {
+    "id": "32",
+    "titulo": "Vale-aulas de húngaro (vi a bandeira de lado)",
+    "imagem": "/static/images/presente-placeholder.svg",
+    "valor": "350.00"
+  },
+  {
+    "id": "33",
+    "titulo": "2 Vespas tunadas para o casal dar um rolê",
+    "imagem": "/static/images/presente-placeholder.svg",
+    "valor": "2000.00"
+  },
+  {
+    "id": "34",
+    "titulo": "Um case de violão (só o case mesmo)",
+    "imagem": "/static/images/presente-placeholder.svg",
+    "valor": "210.00"
+  },
+  {
+    "id": "35",
+    "titulo": "Caneca do Smurf bundudo dizendo que será morto a tiros",
+    "imagem": "/static/images/presente-placeholder.svg",
+    "valor": "55.00"
+  },
+  {
+    "id": "36",
+    "titulo": "5 frascos do perfume do Cebolinha",
+    "imagem": "/static/images/presente-placeholder.svg",
+    "valor": "125.00"
+  },
+  {
+    "id": "37",
+    "titulo": "Vale 2 noites com um sósia do Caio Castro",
+    "imagem": "/static/images/presente-placeholder.svg",
+    "valor": "1200.00"
+  },
+  {
+    "id": "38",
+    "titulo": "Um periquito chamado Jorge",
+    "imagem": "/static/images/presente-placeholder.svg",
+    "valor": "85.00"
+  },
+  {
+    "id": "39",
+    "titulo": "Um banner de um ar-condicionado (frio é psicológico mesmo, o placebo funciona)",
+    "imagem": "/static/images/presente-placeholder.svg",
+    "valor": "70.00"
+  },
+  {
+    "id": "40",
+    "titulo": "Um kit de 20 meias sem par (cada uma com uma estampa diferente e fds)",
+    "imagem": "/static/images/presente-placeholder.svg",
+    "valor": "65.00"
+  },
+  {
+    "id": "41",
+    "titulo": "Fundo para os pets que você ainda não tem",
+    "imagem": "/static/images/presente-placeholder.svg",
+    "valor": "400.00"
+  },
+  {
+    "id": "42",
+    "titulo": "Um quadro do casal abraçando o macaco Twelves",
+    "imagem": "/static/images/presente-placeholder.svg",
+    "valor": "230.00"
+  },
+  {
+    "id": "43",
+    "titulo": "Samuel Rosa (o Skank acabou mesmo, o véio tá à toa)",
+    "imagem": "/static/images/presente-placeholder.svg",
+    "valor": "1800.00"
+  },
+  {
+    "id": "44",
+    "titulo": "Pen drive com todas as pedradas de 2017",
+    "imagem": "/static/images/presente-placeholder.svg",
+    "valor": "5.00"
+  },
+  {
+    "id": "45",
+    "titulo": "Kit para fazer pizzas quadradas",
+    "imagem": "/static/images/presente-placeholder.svg",
+    "valor": "105.00"
+  },
+  {
+    "id": "46",
+    "titulo": "Aulas para gesticular em italiano",
+    "imagem": "/static/images/presente-placeholder.svg",
+    "valor": "155.00"
+  },
+  {
+    "id": "47",
+    "titulo": "Mochilas da Pucca e do Crazy Frog (afinal, vocês têm que levar esses presentes de alguma forma)",
+    "imagem": "/static/images/presente-placeholder.svg",
+    "valor": "260.00"
   }
 ]
