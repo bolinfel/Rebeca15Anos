@@ -1,3 +1,6 @@
+import csv
+from io import StringIO
+
 from django.urls import reverse, reverse_lazy
 from django.views.generic import TemplateView
 from django.http import Http404, HttpResponse
@@ -232,6 +235,59 @@ class DashboardView(AdminRequiredMixin, TemplateView):
             len(resposta.membros_presentes) for resposta in respostas
         )
         return context
+
+
+def get_confirmed_attendees():
+    familias = {familia['id']: familia for familia in load_familias()}
+    attendees = []
+    for resposta in FamiliaResposta.objects.order_by('familia_id'):
+        familia = familias.get(resposta.familia_id)
+        nomes = {
+            membro['id']: membro['nome']
+            for membro in familia['membros']
+        } if familia else {}
+        attendees.extend(
+            {
+                'familia_nome': familia['nome'] if familia else resposta.familia_id,
+                'nome': nomes.get(membro_id, membro_id),
+                'respondido_em': resposta.respondido_em,
+            }
+            for membro_id in resposta.membros_presentes
+        )
+    return attendees
+
+
+class DesenvolvedorView(AdminRequiredMixin, TemplateView):
+    template_name = 'RSVP/desenvolvedor.html'
+    login_url = '/admin/login/'
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context['confirmados'] = get_confirmed_attendees()
+        return context
+
+
+class ExportarConfirmadosCSVView(AdminRequiredMixin, TemplateView):
+    login_url = '/admin/login/'
+
+    def get(self, request, *args, **kwargs):
+        output = StringIO()
+        writer = csv.writer(output)
+        writer.writerow(['Família', 'Nome', 'Data da confirmação'])
+        for attendee in get_confirmed_attendees():
+            writer.writerow([
+                attendee['familia_nome'],
+                attendee['nome'],
+                attendee['respondido_em'].strftime('%d/%m/%Y %H:%M'),
+            ])
+
+        response = HttpResponse(
+            '\ufeff' + output.getvalue(),
+            content_type='text/csv; charset=utf-8',
+        )
+        response['Content-Disposition'] = 'attachment; filename="convidados_confirmados.csv"'
+        return response
+
 
 def exportar_pdf_convidados(request):
     if not request.user.is_staff:

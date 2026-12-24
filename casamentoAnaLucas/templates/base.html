@@ -90,6 +90,9 @@ a:focus-visible{outline:2px solid var(--wine);outline-offset:3px}
     <li><a href="{% url 'lista_presentes' %}">Lista de presentes</a></li>
     <li><a href="{% url 'home' %}#save-the-date">Save the date</a></li>
     <li><a href="{% url 'home' %}#confirmacao">Confirmação de presença</a></li>
+    {% if user.is_authenticated and user.is_staff %}
+    <li><a href="{% url 'desenvolvedor' %}">Desenvolvedor</a></li>
+    {% endif %}
   </ul>
 </nav>
 

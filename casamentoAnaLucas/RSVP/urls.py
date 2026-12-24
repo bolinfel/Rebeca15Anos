@@ -6,6 +6,8 @@ from .views import (
     ListaPresentesView,
     PixPagamentoView,
     DashboardView,
+    DesenvolvedorView,
+    ExportarConfirmadosCSVView,
     exportar_pdf_convidados,
 )
 
@@ -17,4 +19,10 @@ urlpatterns = [
     path('configurar-pix/', ConfigurarPixView.as_view(), name='configurar_pix'),
     path('dashboard/', DashboardView.as_view(), name='dashboard'),
     path('dashboard/pdf/', exportar_pdf_convidados, name='exportar_pdf'),
+    path('desenvolvedor/', DesenvolvedorView.as_view(), name='desenvolvedor'),
+    path(
+        'desenvolvedor/exportar-csv/',
+        ExportarConfirmadosCSVView.as_view(),
+        name='exportar_confirmados_csv',
+    ),
 ]

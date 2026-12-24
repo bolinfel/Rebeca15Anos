@@ -129,6 +129,53 @@ class ConfirmacaoPresencaTests(TestCase):
         self.assertContains(response, 'Nome do convidado 2')
         self.assertEqual(response.context['total_geral'], 1)
 
+    @patch('RSVP.views.load_familias')
+    def test_developer_page_shows_confirmed_attendees_and_allows_staff_csv_download(
+        self,
+        load_familias,
+    ):
+        load_familias.return_value = [{
+            'id': 'familia-exemplo-1',
+            'nome': 'Família Exemplo',
+            'membros': [
+                {'id': 'convidado-exemplo-1', 'nome': 'Nome do convidado 1'},
+                {'id': 'convidado-exemplo-2', 'nome': 'Nome do convidado 2'},
+            ],
+        }]
+        FamiliaResposta.objects.create(
+            familia_id='familia-exemplo-1',
+            membros_presentes=['convidado-exemplo-2'],
+        )
+        user = get_user_model().objects.create_user(
+            username='organizer',
+            password='test-password',
+            is_staff=True,
+        )
+        self.client.force_login(user)
+
+        page = self.client.get(reverse('desenvolvedor'))
+
+        self.assertEqual(page.status_code, 200)
+        self.assertContains(page, 'Nome do convidado 2')
+        self.assertNotContains(page, 'Nome do convidado 1')
+
+        export = self.client.get(reverse('exportar_confirmados_csv'))
+
+        self.assertEqual(export.status_code, 200)
+        self.assertEqual(export['Content-Type'], 'text/csv; charset=utf-8')
+        self.assertIn(
+            'attachment; filename="convidados_confirmados.csv"',
+            export['Content-Disposition'],
+        )
+        self.assertIn('Nome do convidado 2', export.content.decode('utf-8-sig'))
+        self.assertNotIn('Nome do convidado 1', export.content.decode('utf-8-sig'))
+
+    def test_developer_page_requires_staff(self):
+        response = self.client.get(reverse('desenvolvedor'))
+
+        self.assertEqual(response.status_code, 302)
+        self.assertIn('/admin/login/', response.url)
+
 
 class PixTests(TestCase):
     def test_pix_payload_includes_amount_and_valid_crc(self):

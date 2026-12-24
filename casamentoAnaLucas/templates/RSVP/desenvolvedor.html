@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<main class="container py-5">
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+        <div>
+            <h1 class="h2 fw-bold mb-1">Área do desenvolvedor</h1>
+            <p class="text-muted mb-0">Lista de pessoas que confirmaram presença.</p>
+        </div>
+        <a href="{% url 'exportar_confirmados_csv' %}" class="btn btn-success rounded-pill">
+            <i class="bi bi-download"></i> Baixar lista CSV
+        </a>
+    </div>
+
+    <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
+        <div class="card-header bg-white py-3">
+            <strong>{{ confirmados|length }}</strong> pessoa{{ confirmados|length|pluralize:"s" }} confirmada{{ confirmados|length|pluralize:"s" }}
+        </div>
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th>Nome</th>
+                        <th>Família</th>
+                        <th>Data da confirmação</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for confirmado in confirmados %}
+                    <tr>
+                        <td>{{ confirmado.nome }}</td>
+                        <td>{{ confirmado.familia_nome }}</td>
+                        <td>{{ confirmado.respondido_em|date:"d/m/Y H:i" }}</td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="3" class="text-center text-muted py-4">
+                            Ainda não há confirmações de presença.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</main>
+{% endblock %}
