@@ -92,7 +92,7 @@ WSGI_APPLICATION = 'casamentoAnaLucas.wsgi.application'
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
+        'NAME': os.environ.get('DJANGO_DB_PATH', BASE_DIR / 'db.sqlite3'),
     }
 }
 
@@ -138,4 +138,4 @@ STATICFILES_DIRS = [
 ]
 
 # Onde o Django guardará os arquivos para produção (quando rodar collectstatic)
-STATIC_ROOT = BASE_DIR / "staticfiles"
+STATIC_ROOT = Path(os.environ.get('DJANGO_STATIC_ROOT', BASE_DIR / 'staticfiles'))
