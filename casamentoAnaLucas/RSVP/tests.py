@@ -41,7 +41,7 @@ class ListaPresentesPageTests(TestCase):
         self.assertContains(response, 'Ver lista de presentes')
         self.assertContains(
             response,
-            'https://casamentoanalucas.com.br/static/images/whatsapp-preview-1200x630.jpg',
+            'https://casamentoanalucas.com.br/static/images/whatsapp-preview-1200x630.png',
         )
         self.assertContains(response, 'property="og:image:width" content="1200"')
         self.assertContains(response, 'property="og:image:height" content="630"')
