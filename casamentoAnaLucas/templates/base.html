@@ -36,7 +36,7 @@ a:focus-visible{outline:2px solid var(--wine);outline-offset:3px}
 
 /* Hero */
 .hero{position:relative;min-height:420px;display:grid;place-items:center;text-align:center;
-  background:#2a2a2e url("{% static 'images/hero.jpeg' %}") left center/115% auto no-repeat;color:var(--sand)}
+  background:#2a2a2e url("{% static 'images/hero.jpeg' %}") left bottom/115% auto no-repeat;color:var(--sand)}
 .hero::before{content:"";position:absolute;inset:0;background:rgba(10,10,20,.25)}
 .hero > div{position:relative;padding:40px 20px}
 .hero small{display:block;font-family:var(--inter);font-size:10px;letter-spacing:2.5px;text-transform:uppercase;margin-bottom:10px}
@@ -74,14 +74,15 @@ a:focus-visible{outline:2px solid var(--wine);outline-offset:3px}
 .info a:hover span{text-decoration:underline}
 
 @media (max-width:760px){
+  .nav{height:auto;min-height:48px;padding:4px 12px}
   .nav .logo{display:none}
-  .nav ul{gap:16px;font-size:12px}
+  .nav ul{width:100%;flex-wrap:wrap;justify-content:center;gap:8px 16px;font-size:12px;text-align:center}
   .intro{grid-template-columns:1fr;gap:28px}
   .intro p{max-width:none}
   .info{grid-template-columns:1fr;gap:20px}
 }
 @media (max-width:550px){
-  .hero{background-position:36% center;background-size:auto 115%}
+  .hero{background-position:36% bottom;background-size:auto 115%}
 }
 </style>
 </head>
