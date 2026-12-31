@@ -39,6 +39,10 @@ class ListaPresentesPageTests(TestCase):
         self.assertContains(response, f'href="{reverse("cardapio")}"')
         self.assertContains(response, f'href="{reverse("lista_presentes")}"')
         self.assertContains(response, 'Ver lista de presentes')
+        self.assertContains(
+            response,
+            'https://casamentoanalucas.com.br/static/images/whatsapp-preview.png',
+        )
 
     def test_cardapio_page_displays_the_menu_image(self):
         response = self.client.get(reverse('cardapio'))
