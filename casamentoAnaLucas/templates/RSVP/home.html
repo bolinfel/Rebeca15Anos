@@ -29,9 +29,9 @@
 </section>
 
 <section class="info">
-  <a href="#"><small>Cardápio</small><span>Comida Italiana ↗</span></a>
-  <a href="#"><small>Dress code</small><span>Esporte Fino ↗</span></a>
-  <div><small>Estacionamento</small><span>Disponível no local</span></div>
+  <a href="{% url 'cardapio' %}"><small>Cardápio</small><span>Comida Italiana ↗</span></a>
+  <div><small>Bebidas</small><span>Consumo de bebidas à parte</span></div>
+  <div><small>Dress code</small><span>Esporte Fino</span></div>
 </section>
 
 <section class="save" id="confirmacao">
@@ -50,5 +50,11 @@
     >
     <button class="wedding-btn" type="submit">Buscar meu nome</button>
   </form>
+</section>
+
+<section class="text-center px-3 py-5" style="background-color: #fff;">
+  <h2 class="h2 mb-3">Lista de presentes</h2>
+  <p class="mb-0">Confira nossa lista de presentes.</p>
+  <a class="wedding-btn" href="{% url 'lista_presentes' %}">Ver lista de presentes ↗</a>
 </section>
 {% endblock %}

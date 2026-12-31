@@ -36,6 +36,17 @@ class ListaPresentesPageTests(TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, 'Ana &amp; Lucas')
         self.assertContains(response, reverse('confirmacao_presenca'))
+        self.assertContains(response, f'href="{reverse("cardapio")}"')
+        self.assertContains(response, f'href="{reverse("lista_presentes")}"')
+        self.assertContains(response, 'Ver lista de presentes')
+
+    def test_cardapio_page_displays_the_menu_image(self):
+        response = self.client.get(reverse('cardapio'))
+
+        self.assertEqual(response.status_code, 200)
+        self.assertTemplateUsed(response, 'RSVP/cardapio.html')
+        self.assertContains(response, 'images/cardapio.jpeg')
+        self.assertContains(response, 'alt="Cardápio do casamento"')
 
 
 class ConfirmacaoPresencaTests(TestCase):

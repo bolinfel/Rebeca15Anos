@@ -1,6 +1,7 @@
 from django.urls import path
 from .views import (
     ConfigurarPixView,
+    CardapioView,
     ConfirmacaoPresencaView,
     HomeRSVPView,
     ListaPresentesView,
@@ -13,6 +14,7 @@ from .views import (
 
 urlpatterns = [
     path('', HomeRSVPView.as_view(), name='home'),
+    path('cardapio/', CardapioView.as_view(), name='cardapio'),
     path('confirmar-presenca/', ConfirmacaoPresencaView.as_view(), name='confirmacao_presenca'),
     path('presentes/', ListaPresentesView.as_view(), name='lista_presentes'),
     path('presentes/<slug:presente_id>/pix/', PixPagamentoView.as_view(), name='pix_presente'),

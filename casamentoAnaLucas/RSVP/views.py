@@ -19,6 +19,10 @@ class HomeRSVPView(TemplateView):
     template_name = 'RSVP/home.html'
 
 
+class CardapioView(TemplateView):
+    template_name = 'RSVP/cardapio.html'
+
+
 class ConfirmacaoPresencaView(TemplateView):
     template_name = 'RSVP/confirmacao.html'
 
