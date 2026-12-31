@@ -144,12 +144,6 @@
     "valor": "800.00"
   },
   {
-    "id": "25",
-    "titulo": "Cabide industrial para pendurar criança de castigo",
-    "imagem": "/static/images/presente-placeholder.svg",
-    "valor": "130.00"
-  },
-  {
     "id": "26",
     "titulo": "Tapete bonito para empurrar a sujeira para debaixo",
     "imagem": "/static/images/presente-placeholder.svg",
@@ -168,12 +162,6 @@
     "valor": "50.00"
   },
   {
-    "id": "29",
-    "titulo": "Um espelho instalado ao contrário (só a moldura e um quadro preto)",
-    "imagem": "/static/images/presente-placeholder.svg",
-    "valor": "140.00"
-  },
-  {
     "id": "30",
     "titulo": "Luvas sem dedos invertidas (só os dedos)",
     "imagem": "/static/images/presente-placeholder.svg",
@@ -184,12 +172,6 @@
     "titulo": "Um estoque de parmesão",
     "imagem": "/static/images/presente-placeholder.svg",
     "valor": "190.00"
-  },
-  {
-    "id": "32",
-    "titulo": "Vale-aulas de húngaro (vi a bandeira de lado)",
-    "imagem": "/static/images/presente-placeholder.svg",
-    "valor": "350.00"
   },
   {
     "id": "33",
@@ -204,22 +186,10 @@
     "valor": "210.00"
   },
   {
-    "id": "35",
-    "titulo": "Caneca do Smurf bundudo dizendo que será morto a tiros",
-    "imagem": "/static/images/presente-placeholder.svg",
-    "valor": "55.00"
-  },
-  {
     "id": "36",
     "titulo": "5 frascos do perfume do Cebolinha",
     "imagem": "/static/images/presente-placeholder.svg",
     "valor": "125.00"
-  },
-  {
-    "id": "37",
-    "titulo": "Vale 2 noites com um sósia do Caio Castro",
-    "imagem": "/static/images/presente-placeholder.svg",
-    "valor": "1200.00"
   },
   {
     "id": "38",
@@ -228,14 +198,8 @@
     "valor": "85.00"
   },
   {
-    "id": "39",
-    "titulo": "Um banner de um ar-condicionado (frio é psicológico mesmo, o placebo funciona)",
-    "imagem": "/static/images/presente-placeholder.svg",
-    "valor": "70.00"
-  },
-  {
     "id": "40",
-    "titulo": "Um kit de 20 meias sem par (cada uma com uma estampa diferente e fds)",
+    "titulo": "Um kit de 20 meias sem par (cada uma com uma estampa diferente)",
     "imagem": "/static/images/presente-placeholder.svg",
     "valor": "65.00"
   },
