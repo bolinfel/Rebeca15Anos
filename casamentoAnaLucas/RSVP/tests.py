@@ -41,8 +41,10 @@ class ListaPresentesPageTests(TestCase):
         self.assertContains(response, 'Ver lista de presentes')
         self.assertContains(
             response,
-            'https://casamentoanalucas.com.br/static/images/whatsapp-preview.png',
+            'https://casamentoanalucas.com.br/static/images/whatsapp-preview-1200x630.jpg',
         )
+        self.assertContains(response, 'property="og:image:width" content="1200"')
+        self.assertContains(response, 'property="og:image:height" content="630"')
 
     def test_cardapio_page_displays_the_menu_image(self):
         response = self.client.get(reverse('cardapio'))
