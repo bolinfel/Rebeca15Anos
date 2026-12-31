@@ -8,31 +8,25 @@
   {
     "id": "2",
     "titulo": "Plantas para a casa que a Ana vai deixar morrer",
-    "imagem": "/static/images/presente-placeholder.svg",
+    "imagem": "/static/images/plantas.webp",
     "valor": "60.00"
-  },
-  {
-    "id": "3",
-    "titulo": "Um vaso para uma planta que ainda tem esperança",
-    "imagem": "/static/images/presente-placeholder.svg",
-    "valor": "45.00"
   },
   {
     "id": "4",
     "titulo": "Vale vitalício de miojo",
-    "imagem": "/static/images/presente-placeholder.svg",
+    "imagem": "/static/images/miojo.jpg",
     "valor": "150.00"
   },
   {
     "id": "5",
     "titulo": "Estoque emergencial de café",
-    "imagem": "/static/images/presente-placeholder.svg",
+    "imagem": "/static/images/cafe.jpg",
     "valor": "90.00"
   },
   {
     "id": "6",
     "titulo": "Uma coleção de canecas",
-    "imagem": "/static/images/presente-placeholder.svg",
+    "imagem": "/static/images/canecas.webp",
     "valor": "120.00"
   },
   {
@@ -160,6 +154,12 @@
     "titulo": "5 abacaxis já descascados",
     "imagem": "/static/images/presente-placeholder.svg",
     "valor": "50.00"
+  },
+  {
+    "id": "29",
+    "titulo": "Um vaso para uma planta que ainda tem esperança",
+    "imagem": "/static/images/vaso.jpg",
+    "valor": "45.00"
   },
   {
     "id": "30",

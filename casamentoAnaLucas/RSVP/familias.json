@@ -1,7 +1,7 @@
 [
   {
     "id": "1",
-    "nome": "Família Rodrigo Jaguski",
+    "nome": "Rodrigo Jaguski",
     "membros": [
       {
         "id": "1",
@@ -23,7 +23,7 @@
   },
   {
     "id": "2",
-    "nome": "Família Croisfett",
+    "nome": "Croisfett",
     "membros": [
       {
         "id": "5",
@@ -41,7 +41,7 @@
   },
   {
     "id": "3",
-    "nome": "Família Lucas e Ana",
+    "nome": "Lucas e Ana",
     "membros": [
       {
         "id": "8",
@@ -55,7 +55,7 @@
   },
   {
     "id": "4",
-    "nome": "Família Estanislau",
+    "nome": "Estanislau",
     "membros": [
       {
         "id": "10",
@@ -73,7 +73,7 @@
   },
   {
     "id": "5",
-    "nome": "Família Olave",
+    "nome": "Olave",
     "membros": [
       {
         "id": "13",
@@ -91,7 +91,7 @@
   },
   {
     "id": "6",
-    "nome": "Família Rosa Jaguski",
+    "nome": "Rosa Jaguski",
     "membros": [
       {
         "id": "16",
@@ -105,7 +105,7 @@
   },
   {
     "id": "7",
-    "nome": "Família Vanessa Jaguski",
+    "nome": "Vanessa Jaguski",
     "membros": [
       {
         "id": "18",
@@ -119,7 +119,7 @@
   },
   {
     "id": "8",
-    "nome": "Família Regina Jaguski",
+    "nome": "Regina Jaguski",
     "membros": [
       {
         "id": "20",
@@ -129,7 +129,7 @@
   },
   {
     "id": "9",
-    "nome": "Família Vilma Croisfett",
+    "nome": "Vilma Croisfett",
     "membros": [
       {
         "id": "21",
@@ -143,7 +143,7 @@
   },
   {
     "id": "10",
-    "nome": "Família Fernando Croisfett",
+    "nome": "Fernando Croisfett",
     "membros": [
       {
         "id": "23",
@@ -161,7 +161,7 @@
   },
   {
     "id": "11",
-    "nome": "Família Eliane Croisfett",
+    "nome": "Eliane Croisfett",
     "membros": [
       {
         "id": "26",
@@ -179,7 +179,7 @@
   },
   {
     "id": "12",
-    "nome": "Família Liciane Xavier",
+    "nome": "Liciane Xavier",
     "membros": [
       {
         "id": "29",
@@ -201,7 +201,7 @@
   },
   {
     "id": "13",
-    "nome": "Família Lidiane Xavier",
+    "nome": "Lidiane Xavier",
     "membros": [
       {
         "id": "33",
@@ -223,7 +223,7 @@
   },
   {
     "id": "14",
-    "nome": "Família Lori Xavier",
+    "nome": "Lori Xavier",
     "membros": [
       {
         "id": "37",
@@ -233,7 +233,7 @@
   },
   {
     "id": "15",
-    "nome": "Família Fernanda Beatriz Marques",
+    "nome": "Fernanda Beatriz Marques",
     "membros": [
       {
         "id": "38",
@@ -243,7 +243,7 @@
   },
   {
     "id": "16",
-    "nome": "Família Margareth Kleina-Feitosa",
+    "nome": "Margareth Kleina-Feitosa",
     "membros": [
       {
         "id": "39",
@@ -257,7 +257,7 @@
   },
   {
     "id": "17",
-    "nome": "Família Gustavo Schober",
+    "nome": "Gustavo Schober",
     "membros": [
       {
         "id": "41",
@@ -275,7 +275,7 @@
   },
   {
     "id": "18",
-    "nome": "Família Felipe Bolincenha Graf",
+    "nome": "Felipe Bolincenha Graf",
     "membros": [
       {
         "id": "44",
@@ -297,7 +297,7 @@
   },
   {
     "id": "19",
-    "nome": "Família Amaral Broch",
+    "nome": "Amaral Broch",
     "membros": [
       {
         "id": "48",
@@ -311,7 +311,7 @@
   },
   {
     "id": "20",
-    "nome": "Família Dirlei",
+    "nome": "Dirlei",
     "membros": [
       {
         "id": "50",
@@ -321,7 +321,7 @@
   },
   {
     "id": "21",
-    "nome": "Família Pedrão",
+    "nome": "Pedrão",
     "membros": [
       {
         "id": "51",
@@ -331,7 +331,7 @@
   },
   {
     "id": "22",
-    "nome": "Família Aryadne Antoniolli",
+    "nome": "Aryadne Antoniolli",
     "membros": [
       {
         "id": "52",
@@ -341,7 +341,7 @@
   },
   {
     "id": "23",
-    "nome": "Família Helena Duarte",
+    "nome": "Helena Duarte",
     "membros": [
       {
         "id": "53",
@@ -351,7 +351,7 @@
   },
   {
     "id": "24",
-    "nome": "Família Paulo Eduardo Ribeiro",
+    "nome": "Paulo Eduardo Ribeiro",
     "membros": [
       {
         "id": "54",
@@ -361,7 +361,7 @@
   },
   {
     "id": "25",
-    "nome": "Família Mayara Letícia",
+    "nome": "Mayara Letícia",
     "membros": [
       {
         "id": "55",
@@ -375,7 +375,7 @@
   },
   {
     "id": "26",
-    "nome": "Família Enfermagem (Juliana Paganotto)",
+    "nome": "Enfermagem (Juliana Paganotto)",
     "membros": [
       {
         "id": "57",
@@ -389,7 +389,7 @@
   },
   {
     "id": "28",
-    "nome": "Família Emily Matuda",
+    "nome": "Emily Matuda",
     "membros": [
       {
         "id": "59",
@@ -403,7 +403,7 @@
   },
   {
     "id": "29",
-    "nome": "Família Pedro Kenji",
+    "nome": "Pedro Kenji",
     "membros": [
       {
         "id": "61",
@@ -413,7 +413,7 @@
   },
   {
     "id": "30",
-    "nome": "Família Meiy (Ana Beatriz Medeiros)",
+    "nome": "Meiy (Ana Beatriz Medeiros)",
     "membros": [
       {
         "id": "62",
@@ -427,7 +427,7 @@
   },
   {
     "id": "31",
-    "nome": "Família Lele (Letícia Juais)",
+    "nome": "Lele (Letícia Juais)",
     "membros": [
       {
         "id": "64",
@@ -437,7 +437,7 @@
   },
   {
     "id": "32",
-    "nome": "Família Eduardo Krik",
+    "nome": "Eduardo Krik",
     "membros": [
       {
         "id": "65",
@@ -447,7 +447,7 @@
   },
   {
     "id": "33",
-    "nome": "Família Rafael Stival Ponestk",
+    "nome": "Rafael Stival Ponestk",
     "membros": [
       {
         "id": "66",
@@ -457,7 +457,7 @@
   },
   {
     "id": "34",
-    "nome": "Família Nah (Nahegellyn Estevam Galo)",
+    "nome": "Nah (Nahegellyn Estevam Galo)",
     "membros": [
       {
         "id": "67",
@@ -471,7 +471,7 @@
   },
   {
     "id": "35",
-    "nome": "Família Ana Claudia",
+    "nome": "Ana Claudia",
     "membros": [
       {
         "id": "69",
