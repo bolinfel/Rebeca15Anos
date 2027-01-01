@@ -6,6 +6,7 @@
         <header class="text-center mb-5">
             <h1 class="display-5 fw-bold" style="color: var(--wine);">Lista de Presentes</h1>
             <p class="lead text-muted">Escolha um presente para celebrar com Ana e Lucas.</p>
+            <p class="lead text-muted">Todos os presentes são fictícios, somente com o objetivo de arrecadar fundos.</p>
             {% if user.is_staff %}
             <a class="btn btn-outline-primary rounded-pill mt-2" href="{% url 'configurar_pix' %}">
                 Configurar chave Pix
